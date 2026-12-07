@@ -30,23 +30,28 @@ for m in re.finditer(r'\{\s*no:\s*(\d+),(.*?)\}', script, re.S):
         car[k] = v
     cars.append(car)
 
-# Finns data/cars.json (hämtad från Grandurismo Collection) styr den bilarna och Review-sidorna
+# Bilarna och Grandurismo Review styrs av data/review_src.json (hämtad från Grandurismo Collection).
+# PDF:erna skapas av tools/render_reviews.py i review/ (svenska) och review/en/ (engelska).
 import os
-_dbfile = os.path.join(outdir, 'data', 'cars.json')
-if os.path.exists(_dbfile):
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import build_reviews
-    dbcars, reviews = build_reviews.build(outdir)
-    STATUS = {'plan': 'Inkommande', 'stock': 'I lager', 'work': 'Under förädling'}
+_srcfile = os.path.join(outdir, 'data', 'review_src.json')
+if os.path.exists(_srcfile):
+    def _miles(m):
+        return (f'{int(m):,}'.replace(',', ' ') + ' mil') if str(m).isdigit() else ''
+    def _clean(t):
+        return re.sub(r'\s*\([A-Z0-9]{4,6}\)\s*$', '', t or '').strip()
     def _price(c):
-        if c.get('listPrice', '').isdigit():
+        if str(c.get('listPrice', '')).isdigit():
             amt = f"{int(c['listPrice']):,}".replace(',', ' ')
             return amt + (' €' if c.get('listCur') == 'EUR' else ' kr')
         return 'Pris på förfrågan'
-    cars = [{'no': str(c['no']), 'model': c['model'], 'year': c['year'], 'miles': build_reviews.miles(c['miles']),
-             'color': build_reviews.clean(c['color']), 'interior': build_reviews.clean(c['interior']),
-             'price': _price(c), 'status': STATUS.get(c.get('status'), ''), 'review': reviews.get(c['id'], '#')}
-            for c in dbcars]
+    STATUS = {'plan': 'Inkommande', 'stock': 'I lager', 'work': 'Under förädling', 'sale': 'Till salu'}
+    _src = [c for c in json.load(open(_srcfile, encoding='utf-8'))['cars'] if not c.get('private') and c.get('status') != 'sold']
+    cars = []
+    for i, c in enumerate(_src, 1):
+        pdf = os.path.join(outdir, 'review', c['id'] + '.pdf')
+        cars.append({'no': str(i), 'model': c['model'], 'year': c['year'], 'miles': _miles(c['miles']),
+                     'color': _clean(c['color']), 'interior': _clean(c['interior']), 'price': _price(c),
+                     'status': STATUS.get(c.get('status'), ''), 'review': ('/review/' + c['id'] + '.pdf') if os.path.exists(pdf) else '#'})
 
 def expand_cars(m):
     tpl = m.group(1)

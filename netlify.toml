@@ -5,3 +5,16 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Arbetsfiler i repot ska inte visas på sajten
+[[redirects]]
+  from = "/data/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/"
+  status = 404
+  force = true

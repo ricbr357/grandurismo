@@ -1,0 +1,653 @@
+{
+ "note": "Underlag för Grandurismo Review, hämtat ur Grandurismo Collection (cars). Kostnader, kvitton och förväntat pris utelämnas medvetet.",
+ "synced_at": "2026-12-07T14:27:00Z",
+ "cars": [
+  {
+   "id": "m5-e39",
+   "model": "BMW M5 E39",
+   "year": "2000",
+   "miles": "19800",
+   "color": "arbon-schwarz (L0416)",
+   "interior": "Embossleather\"Strauss\"/alll./silverstone (PO6SS)",
+   "reg": "SLR370",
+   "vin": "WBSDE91050GJ18373",
+   "owners": "",
+   "description": "",
+   "listPrice": "",
+   "listCur": "",
+   "vat": "vmb",
+   "status": "plan",
+   "private": false,
+   "coverFx": "50",
+   "coverFy": "50",
+   "cover": null,
+   "photos": [],
+   "lackRep": null,
+   "cond": {},
+   "spec": {
+    "data": {
+     "info": [
+      [
+       "Vin",
+       "WBSDE91050GJ18373"
+      ],
+      [
+       "Production date",
+       "1999-09-15"
+      ],
+      [
+       "Model",
+       "M5"
+      ],
+      [
+       "Series",
+       "M5"
+      ],
+      [
+       "Generation",
+       "E39"
+      ],
+      [
+       "Body type",
+       "-"
+      ],
+      [
+       "Type code",
+       "DE91"
+      ],
+      [
+       "Engine code",
+       "S62"
+      ],
+      [
+       "Power",
+       "-"
+      ],
+      [
+       "Fuel type",
+       "-"
+      ],
+      [
+       "Displacement",
+       "-"
+      ],
+      [
+       "Drive type",
+       "-"
+      ],
+      [
+       "Steering side",
+       "-"
+      ],
+      [
+       "Color",
+       "Carbon-schwarz (L0416)"
+      ],
+      [
+       "Interior",
+       "Embossleather\"Strauss\"/alll./silverstone (PO6SS)"
+      ],
+      [
+       "Transmission",
+       "Manual"
+      ],
+      [
+       "Transmission code",
+       "-"
+      ]
+     ],
+     "opts": [
+      [
+       "S0210",
+       "Dynamic stability control"
+      ],
+      [
+       "S0216",
+       "Hydro steering-servotronic"
+      ],
+      [
+       "S0261",
+       "Side airbags for rear passengers"
+      ],
+      [
+       "S0265",
+       "Tyre pressure control (TPC)"
+      ],
+      [
+       "S0302",
+       "Alarm system"
+      ],
+      [
+       "S0320",
+       "Deleted, model lettering"
+      ],
+      [
+       "S0403",
+       "Glass roof, electrical"
+      ],
+      [
+       "S0415",
+       "Sun-blind, rear"
+      ],
+      [
+       "S0423",
+       "Floor mats velours"
+      ],
+      [
+       "S0428",
+       "Warning triangle and first aid kit"
+      ],
+      [
+       "S0430",
+       "Interior/outside mirror with auto dip"
+      ],
+      [
+       "S0441",
+       "Smoker package"
+      ],
+      [
+       "S0459",
+       "Seat adjustment, electric, with memory"
+      ],
+      [
+       "S0464",
+       "Ski bag"
+      ],
+      [
+       "S0465",
+       "Through-loading system"
+      ],
+      [
+       "S0473",
+       "Armrest front"
+      ],
+      [
+       "S0488",
+       "Lumbar support, driver and passenger"
+      ],
+      [
+       "S0494",
+       "Seat heating driver/passenger"
+      ],
+      [
+       "S0500",
+       "Headl.washer system/intensive cleaning"
+      ],
+      [
+       "S0508",
+       "Park Distance Control (PDC)"
+      ],
+      [
+       "S0520",
+       "Fog lights"
+      ],
+      [
+       "S0522",
+       "Xenon light"
+      ],
+      [
+       "S0534",
+       "Automatic air conditioning"
+      ],
+      [
+       "S0548",
+       "Kilometre speedo"
+      ],
+      [
+       "S0555",
+       "On-board computer V with remote control"
+      ],
+      [
+       "S0602",
+       "On-board monitor withTV"
+      ],
+      [
+       "S0609",
+       "Navigation system Professional"
+      ],
+      [
+       "S0627",
+       "Prepartation BMW Handy (Nokia)"
+      ],
+      [
+       "S0677",
+       "HiFi system Professional DSP"
+      ],
+      [
+       "S0710",
+       "M Sports steering wheel, multifunction"
+      ],
+      [
+       "S0776",
+       "Roofliner Alcantara anthracite"
+      ],
+      [
+       "S0785",
+       "White direction indicator lights"
+      ],
+      [
+       "S0801",
+       "German version"
+      ],
+      [
+       "S0863",
+       "Dealer List Europe"
+      ],
+      [
+       "S0879",
+       "On-board literature, German"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "750ial",
+   "model": "BMW 750iAL",
+   "year": "2001",
+   "miles": "10500",
+   "color": "Cosmos-schwarz (L0303)",
+   "interior": "Leather, Natural/sand-beige (PV2SN)",
+   "reg": "TJC259",
+   "vin": "WBAGJ01070DG51435",
+   "owners": "2",
+   "description": "",
+   "listPrice": "",
+   "listCur": "",
+   "vat": "vmb",
+   "status": "plan",
+   "private": false,
+   "coverFx": "50",
+   "coverFy": "50",
+   "cover": null,
+   "photos": [],
+   "lackRep": null,
+   "cond": {
+    "chips": "Några",
+    "glass": "Utmärkt",
+    "headliner": "Utmärkt",
+    "mats": "Utmärkt",
+    "paintMeas": "Enstaka omlackerade delar",
+    "paintState": "Utmärkt",
+    "panels": "Utmärkt",
+    "rust": "Ingen rost",
+    "scratches": "Få",
+    "seats": "Utmärkt",
+    "smoke": "Rökfri",
+    "wheel": "Utmärkt"
+   },
+   "spec": {
+    "data": {
+     "info": [
+      [
+       "Vin",
+       "WBAGJ01070DG51435"
+      ],
+      [
+       "Production date",
+       "2000-11-09"
+      ],
+      [
+       "Model",
+       "750IL"
+      ],
+      [
+       "Series",
+       "7"
+      ],
+      [
+       "Generation",
+       "E38"
+      ],
+      [
+       "Body type",
+       "-"
+      ],
+      [
+       "Type code",
+       "GJ01"
+      ],
+      [
+       "Engine code",
+       "M73/TU"
+      ],
+      [
+       "Power",
+       "-"
+      ],
+      [
+       "Fuel type",
+       "-"
+      ],
+      [
+       "Displacement",
+       "-"
+      ],
+      [
+       "Drive type",
+       "-"
+      ],
+      [
+       "Steering side",
+       "-"
+      ],
+      [
+       "Color",
+       "Cosmos-schwarz (L0303)"
+      ],
+      [
+       "Interior",
+       "Leather, Natural/sand-beige (PV2SN)"
+      ],
+      [
+       "Transmission",
+       "Automatic"
+      ],
+      [
+       "Transmission code",
+       "-"
+      ]
+     ],
+     "opts": [
+      [
+       "S0202",
+       "Steptronic"
+      ],
+      [
+       "S0210",
+       "Dynamic stability control"
+      ],
+      [
+       "S0216",
+       "Hydro steering-servotronic"
+      ],
+      [
+       "S0220",
+       "Self-levelling suspension"
+      ],
+      [
+       "S0223",
+       "Adaptive suspension"
+      ],
+      [
+       "S0245",
+       "Steering wheel column adjustment,electr."
+      ],
+      [
+       "S0248",
+       "Steering wheel heater"
+      ],
+      [
+       "S0261",
+       "Side airbags for rear passengers"
+      ],
+      [
+       "S0265",
+       "Tyre pressure control (TPC)"
+      ],
+      [
+       "S0302",
+       "Alarm system"
+      ],
+      [
+       "S0307",
+       "BMW light alloy wheel, radial spoke 61"
+      ],
+      [
+       "S0316",
+       "automatic trunk lid mechanism"
+      ],
+      [
+       "S0320",
+       "Deleted, model lettering"
+      ],
+      [
+       "S0339",
+       "Shadow-Line"
+      ],
+      [
+       "S0352",
+       "Insulating double-glazing"
+      ],
+      [
+       "S0358",
+       "Climate comfort windscreen"
+      ],
+      [
+       "S0403",
+       "Glass roof, electrical"
+      ],
+      [
+       "S0416",
+       "Roller sun visor, rear lateral"
+      ],
+      [
+       "S0423",
+       "Floor mats velours"
+      ],
+      [
+       "S0428",
+       "Warning triangle and first aid kit"
+      ],
+      [
+       "S0430",
+       "Interior/outside mirror with auto dip"
+      ],
+      [
+       "S0431",
+       "Interior mirror with automatic-dip"
+      ],
+      [
+       "S0441",
+       "Smoker package"
+      ],
+      [
+       "S0455",
+       "Active seat for driver and passenger"
+      ],
+      [
+       "S0456",
+       "Comfort seat with memory"
+      ],
+      [
+       "S0460",
+       "Comfort seats rear, electrically adjustable"
+      ],
+      [
+       "S0473",
+       "Armrest front"
+      ],
+      [
+       "S0494",
+       "Seat heating driver/passenger"
+      ],
+      [
+       "S0496",
+       "Seat heating, rear"
+      ],
+      [
+       "S0500",
+       "Headl.washer system/intensive cleaning"
+      ],
+      [
+       "S0508",
+       "Park Distance Control (PDC)"
+      ],
+      [
+       "S0522",
+       "Xenon light"
+      ],
+      [
+       "S0533",
+       "Air conditioning, rear"
+      ],
+      [
+       "S0536",
+       "Auxiliary heating"
+      ],
+      [
+       "S0541",
+       "Active cruise control"
+      ],
+      [
+       "S0548",
+       "Kilometre speedo"
+      ],
+      [
+       "S0549",
+       "Radio clock"
+      ],
+      [
+       "S0602",
+       "On-board monitor withTV"
+      ],
+      [
+       "S0603",
+       "Fond screen"
+      ],
+      [
+       "S0609",
+       "Navigation system Professional"
+      ],
+      [
+       "S0620",
+       "Voice control"
+      ],
+      [
+       "S0630",
+       "Car phone with cordless receiver"
+      ],
+      [
+       "S0672",
+       "CD changer for 6 CDs"
+      ],
+      [
+       "S0677",
+       "HiFi system Professional DSP"
+      ],
+      [
+       "S0694",
+       "Provisions for BMW 6 CD changer"
+      ],
+      [
+       "S0801",
+       "German version"
+      ],
+      [
+       "S0851",
+       "Language version German"
+      ],
+      [
+       "S0863",
+       "Dealer List Europe"
+      ],
+      [
+       "S0879",
+       "On-board literature, German"
+      ],
+      [
+       "S0978",
+       "Innovation package"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "m760li-2017",
+   "model": "BMW M760Li",
+   "year": "2017",
+   "miles": "5500",
+   "color": "Azurit-metallic black (L0S34)",
+   "interior": "Indiv. full leather/rauch-weiss (PZBFU)",
+   "reg": "PGJ087",
+   "vin": "WBA7H6101HG613124",
+   "owners": "1",
+   "description": "En unik BMW M760LI med en ägare sedan ny. Mycket smakfull färgkombination.",
+   "listPrice": "58000",
+   "listCur": "EUR",
+   "vat": "vmb",
+   "status": "plan",
+   "private": false,
+   "coverFx": "55",
+   "coverFy": "82",
+   "cover": {
+    "id": "70a84a366b54508348c538c80b16c766",
+    "name": "IMG_1664.jpg",
+    "type": "image/jpeg"
+   },
+   "photos": [
+    {
+     "cap": "",
+     "cat": "dmg",
+     "id": "162a87fd957a6b0e9c6d7d1ac1b027df",
+     "name": "BMW_M3_CSL_(E46)_-_912035.jpg",
+     "type": "image/jpeg"
+    }
+   ],
+   "lackRep": null,
+   "cond": {
+    "brakes": "Utmärkt",
+    "chips": "Inga",
+    "climate": "Fungerar",
+    "damage": "Inga kända",
+    "drive": "Utan anmärkning",
+    "engine": "Utmärkt",
+    "exhaust": "Utmärkt",
+    "gearbox": "Utmärkt",
+    "glass": "Utmärkt",
+    "headliner": "Utmärkt",
+    "infot": "Fungerar",
+    "keys": "3 eller fler",
+    "leaks": "Inga läckage",
+    "lights": "Fungerar",
+    "mats": "Utmärkt",
+    "overall": "Utmärkt",
+    "paintMeas": "Originallack överallt",
+    "paintState": "Mycket bra",
+    "panels": "Utmärkt",
+    "rust": "Ingen rost",
+    "scratches": "Få",
+    "seats": "Utmärkt",
+    "seatsE": "Fungerar",
+    "sensors": "Fungerar",
+    "smoke": "Rökfri",
+    "susp": "Utmärkt",
+    "svcBook": "Finns",
+    "svcHist": "Komplett",
+    "warn": "Inga lyser",
+    "wheel": "Utmärkt",
+    "windows": "Fungerar"
+   },
+   "spec": {
+    "id": "b777c9eb8ce8e06e13eea69ccdb8375f",
+    "name": "WBA7H6101HG613124.pdf",
+    "type": "application/pdf"
+   }
+  },
+  {
+   "id": "540-2003",
+   "model": "BMW 540",
+   "year": "2003",
+   "miles": "15400",
+   "color": "Sapphire Black",
+   "interior": "Cinnamon Brown",
+   "reg": "",
+   "vin": "",
+   "owners": "",
+   "description": "",
+   "listPrice": "",
+   "listCur": "",
+   "vat": "vmb",
+   "status": "plan",
+   "private": false,
+   "coverFx": "50",
+   "coverFy": "50",
+   "cover": null,
+   "photos": [],
+   "lackRep": null,
+   "cond": {},
+   "spec": null
+  }
+ ]
+}

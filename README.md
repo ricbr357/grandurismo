@@ -18,5 +18,5 @@ Formulären hanteras av Netlify Forms (formulären "salj-din-bil" och "kontakta-
 
 ## Bilar och Grandurismo Review
 
-`data/cars.json` hämtas från Grandurismo Collection vid varje publicering (bilar som inte är sålda och inte "Ägs privat",
-utan inköpspriser, kostnader eller reg.nr). Den styr bilarna på startsidan och skapar en Review-sida per bil i `review/`.
+Bilarna och Grandurismo Review-PDF:erna synkas från Grandurismo Collection – se `tools/SYNC.md`.
+Svenska rapporter ligger i `review/`, engelska i `review/en/`.

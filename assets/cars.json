@@ -4,11 +4,11 @@
     "model": "BMW M5 E39",
     "year": "2000",
     "miles": "19 800 mil",
-    "color": "Carbon-schwarz",
-    "interior": "Embossleather \"Strauss\" / Silverstone",
+    "color": "arbon-schwarz",
+    "interior": "Embossleather\"Strauss\"/alll./silverstone",
     "price": "Pris på förfrågan",
     "status": "Inkommande",
-    "review": "/review/m5-e39.html"
+    "review": "/review/m5-e39.pdf"
   },
   {
     "no": "2",
@@ -16,10 +16,10 @@
     "year": "2001",
     "miles": "10 500 mil",
     "color": "Cosmos-schwarz",
-    "interior": "Leather Natural / sand-beige",
+    "interior": "Leather, Natural/sand-beige",
     "price": "Pris på förfrågan",
     "status": "Inkommande",
-    "review": "/review/750ial.html"
+    "review": "/review/750ial.pdf"
   },
   {
     "no": "3",
@@ -27,10 +27,10 @@
     "year": "2017",
     "miles": "5 500 mil",
     "color": "Azurit-metallic black",
-    "interior": "Individual full leather / Rauchweiss",
+    "interior": "Indiv. full leather/rauch-weiss",
     "price": "58 000 €",
     "status": "Inkommande",
-    "review": "/review/m760li-2017.html"
+    "review": "/review/m760li-2017.pdf"
   },
   {
     "no": "4",
@@ -41,6 +41,6 @@
     "interior": "Cinnamon Brown",
     "price": "Pris på förfrågan",
     "status": "Inkommande",
-    "review": "#"
+    "review": "/review/540-2003.pdf"
   }
 ]

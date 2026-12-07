@@ -195,7 +195,7 @@ thanks = f'''<!doctype html>
 </head><body><main>
 <img src="/assets/grandurismo-logo.png" alt="Grandurismo" style="width:240px;max-width:80%">
 <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:44px;color:#fff;margin:48px 0 12px">Tack för ditt meddelande</h1>
-<p style="color:#8F8A80;margin:0">Vi återkommer så snart vi kan.</p>
+<p style="color:#C2BDB3;margin:0">Vi återkommer så snart vi kan.</p>
 <p style="margin-top:40px;font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase"><a href="/" style="text-decoration:none;padding-bottom:6px;border-bottom:1px solid {ACCENT}">Tillbaka till startsidan</a></p>
 </main></body></html>
 '''

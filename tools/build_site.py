@@ -30,6 +30,24 @@ for m in re.finditer(r'\{\s*no:\s*(\d+),(.*?)\}', script, re.S):
         car[k] = v
     cars.append(car)
 
+# Finns data/cars.json (hämtad från Grandurismo Collection) styr den bilarna och Review-sidorna
+import os
+_dbfile = os.path.join(outdir, 'data', 'cars.json')
+if os.path.exists(_dbfile):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_reviews
+    dbcars, reviews = build_reviews.build(outdir)
+    STATUS = {'plan': 'Inkommande', 'stock': 'I lager', 'work': 'Under förädling'}
+    def _price(c):
+        if c.get('listPrice', '').isdigit():
+            amt = f"{int(c['listPrice']):,}".replace(',', ' ')
+            return amt + (' €' if c.get('listCur') == 'EUR' else ' kr')
+        return 'Pris på förfrågan'
+    cars = [{'no': str(c['no']), 'model': c['model'], 'year': c['year'], 'miles': build_reviews.miles(c['miles']),
+             'color': build_reviews.clean(c['color']), 'interior': build_reviews.clean(c['interior']),
+             'price': _price(c), 'status': STATUS.get(c.get('status'), ''), 'review': reviews.get(c['id'], '#')}
+            for c in dbcars]
+
 def expand_cars(m):
     tpl = m.group(1)
     out = []

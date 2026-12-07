@@ -15,3 +15,8 @@ Formulären hanteras av Netlify Forms (formulären "salj-din-bil" och "kontakta-
    `python3 tools/build_site.py Main.dc.html .` i det här repot.
 3. Nya bilder från designen läggs i `assets/` och läggs till i `BLOBS` i `tools/build_site.py`.
 4. Ändringen pushas till `main` – Netlify publicerar automatiskt inom någon minut.
+
+## Bilar och Grandurismo Review
+
+`data/cars.json` hämtas från Grandurismo Collection vid varje publicering (bilar som inte är sålda och inte "Ägs privat",
+utan inköpspriser, kostnader eller reg.nr). Den styr bilarna på startsidan och skapar en Review-sida per bil i `review/`.

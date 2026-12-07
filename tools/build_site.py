@@ -9,9 +9,12 @@ src, outdir = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
 
 ACCENT = '#B89B6A'
+# Kod från Instagram-widgettjänsten (t.ex. Behold/LightWidget). Tom = Instagram-rutnätet döljs på sajten.
+INSTAGRAM_EMBED = ''
 BLOBS = {
     'a2720c582d157105ebc7a5ad744e2a87': 'assets/grandurismo-logo.png',
     'd010940ae81b29e90eb2ecf7d6f43906': 'assets/hero.jpg',
+    'd7738b9cbe434cbae9a2eb05a98ef513': 'assets/hero.jpg',
 }
 
 # --- delar ur designfilen ---
@@ -49,6 +52,15 @@ for blob, path in BLOBS.items():
     body = body.replace('/_blob/' + blob, path)
 assert '{{' not in body, re.findall(r'\{\{[^}]*\}\}', body)[:5]
 assert '/_blob/' not in body, 'okänd bild kvar: ' + str(re.findall(r'/_blob/\w+', body))
+
+# --- Instagram: byt designens tomma rutor mot widgeten, eller dölj ---
+m_ig = re.search(r'<div id="instagram-feed".*?<div style="display: grid;.*?</div>\n</div>', body, re.S)
+if m_ig:
+    if INSTAGRAM_EMBED:
+        grid = re.search(r'<div style="display: grid;.*?</div>(?=\n</div>$)', m_ig.group(0), re.S).group(0)
+        body = body.replace(m_ig.group(0), m_ig.group(0).replace(grid, INSTAGRAM_EMBED))
+    else:
+        body = body.replace(m_ig.group(0), '')
 
 # --- platshållare döljs tills de har innehåll ---
 body = re.sub(r'<p style="position: absolute; left: 24px; bottom: 20px;[^"]*">Foto · \[[^\]]*\]</p>', '', body)

@@ -1,0 +1,46 @@
+[
+  {
+    "no": "1",
+    "model": "BMW M5 E39",
+    "year": "2000",
+    "miles": "19 800 mil",
+    "color": "Carbon-schwarz",
+    "interior": "Strauss-läder, Silverstone",
+    "price": "Pris på förfrågan",
+    "status": "Inkommande",
+    "review": "#"
+  },
+  {
+    "no": "2",
+    "model": "BMW 750iAL",
+    "year": "2001",
+    "miles": "10 500 mil",
+    "color": "Cosmos-schwarz",
+    "interior": "Läder Natural, sandbeige",
+    "price": "Pris på förfrågan",
+    "status": "Inkommande",
+    "review": "#"
+  },
+  {
+    "no": "3",
+    "model": "BMW M760Li",
+    "year": "2017",
+    "miles": "5 500 mil",
+    "color": "Azurit-metallic black",
+    "interior": "Individual helskinn, Rauchweiss",
+    "price": "58 000 €",
+    "status": "Inkommande",
+    "review": "#"
+  },
+  {
+    "no": "4",
+    "model": "BMW 540",
+    "year": "2003",
+    "miles": "15 400 mil",
+    "color": "Sapphire Black",
+    "interior": "Cinnamon Brown",
+    "price": "Pris på förfrågan",
+    "status": "Inkommande",
+    "review": "#"
+  }
+]

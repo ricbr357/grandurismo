@@ -8,6 +8,8 @@
 <meta property="og:title" content="Grandurismo – your classic car partner">
 <meta property="og:description" content="Utvalda klassiska bilar och tjänster för bilentusiaster.">
 <meta property="og:image" content="/assets/hero.jpg">
+<link rel="alternate" hreflang="sv" href="https://grandurismo.com/">
+<link rel="alternate" hreflang="en" href="https://grandurismo.com/en/">
 <link rel="icon" href="/assets/grandurismo-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Manrope:wght@300;400;500&amp;display=swap" rel="stylesheet">
@@ -23,6 +25,8 @@ img{max-width:100%}
 input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#B89B6A !important}
 a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4px}
 @media (max-width: 760px){
+  html,body{overflow-x:hidden}
+  section p,section dd,section h3,section h4{width:auto !important;height:auto !important;max-width:100% !important}
   h1{font-size:38px !important;letter-spacing:-0.5px !important}
   h2{font-size:38px !important}
   section:not(#top){padding-top:72px !important;padding-bottom:72px !important}
@@ -30,13 +34,20 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
   #top{height:auto !important;display:flex;flex-direction:column;background:#060606 !important;overflow:hidden}
   #top>header{order:1}
   #top>div:last-child{order:2;padding-top:16px !important}
-  #top h1{font-size:34px !important;line-height:1.12 !important}
-  #top>div:last-child>div{gap:18px 28px !important;margin-top:28px !important}
+  #top h1{font-size:clamp(17px,5.6vw,26px) !important;line-height:1.25 !important;letter-spacing:-0.2px !important;white-space:nowrap}
   #top>img{order:3;position:relative !important;inset:auto !important;width:130% !important;max-width:none;height:auto !important;margin:0 0 0 -15%;object-fit:initial !important}
   #top>div[style*="linear-gradient"]{display:none}
   #top header{padding:20px !important}
   #top nav,#fastmeny nav{gap:12px 16px !important;font-size:10px !important;letter-spacing:1.8px !important}
-  #fastmeny nav a:not(:first-child):not(:nth-child(2)){display:none}
+  /* fasta menyn i mobilen: logga + SV/EN på första raden, länkarna på andra */
+  #fastmeny>div{padding:10px 16px !important;gap:6px 14px !important;flex-wrap:wrap !important;justify-content:flex-start !important}
+  #fastmeny nav{display:contents !important;font-size:9.5px !important;letter-spacing:1.4px !important;white-space:nowrap}
+  #fastmeny img{height:15px !important}
+  #fastmeny>div>a{order:1}
+  #fastmeny nav>[role=group]{order:2;flex:1 0 calc(100% - 160px);justify-content:flex-end;border-left:0 !important;padding-left:0 !important}
+  #fastmeny nav>a{order:3;font-weight:500;text-transform:uppercase;font-size:9.5px}
+  /* knapparna under rubriken i toppen visas inte i mobilen */
+  #top>div:last-child>div{display:none !important}
   form{padding:24px 20px !important}
   ol>li{padding-left:0 !important;padding-right:0 !important;border-left:0 !important;border-bottom:1px solid rgba(232,226,214,0.12)}
   dl div{flex-wrap:wrap;gap:4px 24px !important}
@@ -49,28 +60,28 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 
 <header id="fastmeny" aria-label="Fast meny" style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(6,6,6,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232,226,214,0.08); transition: transform 0.35s ease; transform: translateY(-100%)">
 <div style="max-width: 1360px; margin: 0 auto; padding: 18px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" aria-label="Grandurismo – till startsidan" style="display: block; line-height: 0"><img src="assets/grandurismo-logo.png" alt="Grandurismo" style="height: 20px; width: auto; display: block"></a>
+<a href="#top" aria-label="Grandurismo – till startsidan" style="display: block; line-height: 0"><img src="/assets/grandurismo-logo.png" alt="Grandurismo" style="height: 20px; width: auto; display: block"></a>
 <nav aria-label="Huvudmeny" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 11px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase">
 <a href="#kollektion" style="text-decoration: none">Till salu</a>
 <a href="#salj" style="text-decoration: none">Sälj din bil</a>
 <a href="#services" style="text-decoration: none">Tjänster</a>
 <a href="#om" style="text-decoration: none">Om oss</a>
-
+<div role="group" aria-label="Välj språk" style="display: flex; align-items: center; gap: 10px; padding-left: 24px; border-left: 1px solid rgba(232,226,214,0.25)"><a href="/" lang="sv" hreflang="sv" aria-current="true" style="text-decoration: none; color: #FFFFFF; padding-bottom: 3px; border-bottom: 1px solid #B89B6A">SV</a><span aria-hidden="true" style="color: #A29D94">/</span><a href="/en/" lang="en" hreflang="en" style="text-decoration: none; color: #C2BDB3; padding-bottom: 3px; border-bottom: 1px solid transparent">EN</a></div>
 </nav>
 </div>
 </header>
 
 <section id="top" style="position: relative; height: 960px; background: #0F0F10; overflow: hidden">
-<img src="assets/hero.jpg" alt="Svart BMW 8-serie (E31) på en grusväg i kvällsljus" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block">
+<img src="/assets/hero.jpg" alt="Svart BMW 8-serie (E31) på en grusväg i kvällsljus" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,6,0.55) 0%, rgba(6,6,6,0) 30%, rgba(6,6,6,0) 82%, rgba(6,6,6,1) 100%)"></div>
 <header style="position: relative; max-width: 1360px; margin: 0 auto; padding: 32px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<a href="#top" aria-label="Grandurismo – till startsidan" style="display: block; line-height: 0"><img src="assets/grandurismo-logo.png" alt="Grandurismo" style="height: 26px; width: auto; display: block"></a>
+<a href="#top" aria-label="Grandurismo – till startsidan" style="display: block; line-height: 0"><img src="/assets/grandurismo-logo.png" alt="Grandurismo" style="height: 26px; width: auto; display: block"></a>
 <nav aria-label="Huvudmeny" style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px; font-size: 12px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase">
 <a href="#kollektion" style="text-decoration: none">Till salu</a>
 <a href="#salj" style="text-decoration: none">Sälj din bil</a>
 <a href="#services" style="text-decoration: none">Tjänster</a>
 <a href="#om" style="text-decoration: none">Om oss</a>
-
+<div role="group" aria-label="Välj språk" style="display: flex; align-items: center; gap: 10px; padding-left: 28px; border-left: 1px solid rgba(232,226,214,0.25)"><a href="/" lang="sv" hreflang="sv" aria-current="true" style="text-decoration: none; color: #FFFFFF; padding-bottom: 4px; border-bottom: 1px solid #B89B6A">SV</a><span aria-hidden="true" style="color: #A29D94">/</span><a href="/en/" lang="en" hreflang="en" style="text-decoration: none; color: #C2BDB3; padding-bottom: 4px; border-bottom: 1px solid transparent">EN</a></div>
 </nav>
 </header>
 <div style="position: relative; text-align: center; padding: 72px 24px 0">
@@ -82,11 +93,10 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </div>
 </section>
 
-<section id="om" style="max-width: 1360px; margin: 0 auto; padding: 180px 48px 120px">
+<section id="om" style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 96px">
 <div style="text-align: left; max-width: 860px; margin: 0">
-<p style="margin: 0 0 32px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Om oss</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 64px; line-height: 1.04; letter-spacing: -1px; color: #FFFFFF">Grandurismo<br><span lang="en" style="font-style: italic">– your classic car partner</span></h2>
-<p style="margin: 36px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Grandurismo startades med ambitionen att alltid eftersträva nöjda och återkommande kunder – det är så vi vill arbeta, och så vill vi bli den naturliga samlingspunkten för bilentusiaster.</p>
+<p style="margin: 36px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Grandurismo startades med ambitionen att alltid eftersträva nöjda och återkommande kunder – det är så vi ska bli den naturliga samlingspunkten för bilentusiaster.</p>
 <p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Vi köper och säljer utvalda bilar, förädlar dem och tar hand om dem genom <a href="#services" style="color: rgb(255, 255, 255); text-decoration: none; border-bottom: 1px solid rgb(184, 155, 106)">Grandurismo Services</a>. Vår specialitet är klassiska BMW-modellerna fram till årsmodell 2010 <br>men uppskattar även andra klassiska bilmodeller från andra bilmärken.</p>
 <p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Vi guidar dig genom hela köpet och finns kvar efteråt, med råd, service och omsorg om bilen. Vi köper och byter också in klassiska BMW och andra entusiastbilar och erbjuder alltid en <a href="#salj" style="color: rgb(255, 255, 255); text-decoration: none; border-bottom: 1px solid rgb(184, 155, 106)">kostnadsfri värdering av din bil</a>.</p>
 <p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Som ett led i detta har vi tagit fram <a href="#review" style="color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #B89B6A">Grandurismo Review</a> – ett omfattande protokoll som beskriver bilens skick, dokumentation, historik och utrustning. Det följer med alla bilar som Grandurismo representerar.</p>
@@ -95,68 +105,47 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </section>
 
 <section id="review" style="background: #0B0B0C; border-top: 1px solid rgba(232,226,214,0.08); border-bottom: 1px solid rgba(232,226,214,0.08)">
-<div style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 160px">
-
-<p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">GRANDURISMO PROCESS</p><div>
-<p style="margin: 28px 0 0; max-width: 520px; color: #DDD8CF; font-size: 17px">Grandurismo eftersträvar alltid en trygg försäljningsprocess både för dig som säljare och köpare.&nbsp;</p><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 56px">
-
-
-</div>
+<div style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 96px">
+<p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Process</p>
+<p style="margin: 0 0 56px; max-width: 560px; color: #DDD8CF; font-size: 17px">Grandurismo eftersträvar alltid en trygg försäljningsprocess både för dig som säljare och köpare.</p>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12)">
-<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 0">
-
-<p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">1.</p>
+<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 28px 0px;">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">1.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Urval</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 181px; height: 100px">Låga mil, god historik och originalitet. Vi är selektiva med vilka bilar som ingår i Grandurismo Collection.&nbsp;</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px">Låga mil, god historik och originalitet. Vi är selektiva med vilka bilar som ingår i Grandurismo Collection.</p>
 </li>
-<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-
-<p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">2.</p>
+<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 28px 28px; border-left: 1px solid rgba(232,226,214,0.12);">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">2.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Förädling</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 191px; height: 57px">Grandurismo förädlar bilen genom service, reparationer och rekond.</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px">Grandurismo förädlar bilen genom service, reparationer och rekond.</p>
 </li>
-<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-
-<p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">3.</p>
-<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Review</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 205px; height: 98px">Bilen ftogoraferas och dess skick dokumenteras noggrant och summeras i ett besiktningsprotokoll.&nbsp;</p>
+<li style="flex: 2 1 340px; min-width: 0; padding: 32px 28px 28px 28px; border-left: 1px solid rgba(232,226,214,0.12); background: #0F0F10; box-shadow: inset 0 2px 0 #B89B6A">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #B89B6A">3.</p>
+<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Grandurismo Review</h4>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px">Bilen ftogoraferas och dess skick dokumenteras noggrant i ett omfattande besiktningsprotokoll som följer med alla bilar Grandurismo representerar.</p>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none">
+<li style="padding: 8px 0; border-top: 1px solid rgba(232,226,214,0.10); font-size: 13px; line-height: 1.6"><span style="color: #FFFFFF">Skick</span> <span style="color: #A29D94">– kaross, lack, interiör, drivlina, chassi och felkoder</span></li>
+<li style="padding: 8px 0; border-top: 1px solid rgba(232,226,214,0.10); font-size: 13px; line-height: 1.6"><span style="color: #FFFFFF">Lackmätning</span> <span style="color: #A29D94">– komplett rapport med professionell lackmätare</span></li>
+<li style="padding: 8px 0; border-top: 1px solid rgba(232,226,214,0.10); font-size: 13px; line-height: 1.6"><span style="color: #FFFFFF">Utrustning</span> <span style="color: #A29D94">– fabriksspecifikation verifierad mot chassinumret</span></li>
+<li style="padding: 8px 0; border-top: 1px solid rgba(232,226,214,0.10); font-size: 13px; line-height: 1.6"><span style="color: #FFFFFF">Historik</span> <span style="color: #A29D94">– servicebok och servicestatus</span></li>
+<li style="padding: 8px 0; border-top: 1px solid rgba(232,226,214,0.10); font-size: 13px; line-height: 1.6"><span style="color: #FFFFFF">Dokumentation</span> <span style="color: #A29D94">– bilder på hela bilen och eventuella brister</span></li>
+</ul>
 </li>
-<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-
-<p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">4.</p>
+<li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 28px 28px; border-left: 1px solid rgba(232,226,214,0.12);">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">4.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Försäljning</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 199px; height: 98px">Vi guidar dig som köpare genom hela affären och bistår med information och support för att genomföra köpet.&nbsp;</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px">Vi guidar dig som köpare genom hela affären och bistår med information och support för att genomföra köpet.</p>
 </li>
-<li style="flex: 1 1 200px; min-width: 0; padding: 32px 0 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-
-<p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">5.</p>
-<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Långsiktig partner</h4><p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 212px; height: 106px">Vi följer upp köpet och bidrar med rådgivning.&nbsp; Efter köpet kan vi även erbjuda&nbsp; tjänster för att hålla din bil i bästa skick genom&nbsp;<a href="#services" style="color: rgb(232, 226, 214); text-decoration: none; border-bottom: 1px solid rgba(232, 226, 214, 0.35)">Grandurismo Services</a>.</p>
-
+<li style="flex: 1 1 200px; min-width: 0; padding: 32px 0px 28px 28px; border-left: 1px solid rgba(232,226,214,0.12);">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">5.</p>
+<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Långsiktig partner</h4>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px">Vi följer upp köpet och bidrar med rådgivning. Efter köpet kan vi även erbjuda tjänster för att hålla din bil i bästa skick genom <a href="#services" style="color: rgb(232, 226, 214); text-decoration: none; border-bottom: 1px solid rgba(232, 226, 214, 0.35)">Grandurismo Services</a>.</p>
 </li>
 </ol>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 96px; align-items: center; margin-top: 160px">
-<div style="flex: 1 1 460px; min-width: 0">
-<p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Review</p>
-
-<p style="margin: 28px 0 0; max-width: 520px; color: #DDD8CF; font-size: 17px; width: 486px; height: 105px">Ett omfattande besiktningsprotokoll följer med alla bilar Grandurismo representerar för att ge dig en så komplett bild av bilen som möjligt.&nbsp;</p>
-<dl style="margin: 48px 0 0; padding: 0; border-top: 1px solid rgba(232,226,214,0.12)">
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Skick</dt><dd style="margin: 0; color: #C2BDB3">Kaross, lack, interiör, drivlina och chassi samt felkodsavläsning</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Lackmätning</dt><dd style="margin: 0; color: #C2BDB3">Komplett lackmätningsrapport genomförd med professionell lackmätare</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Utrustning</dt><dd style="margin: 0; color: #C2BDB3">Fabriksspecifikation verifierad mot chassinumret</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Historik</dt><dd style="margin: 0; color: #C2BDB3">Bilder på servicebok samt infromation om servicestatus</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Dokumentation</dt><dd style="margin: 0; color: #C2BDB3">Bilder på hela bilen samt bilder på eventuella brister</dd></div>
-</dl>
-<p style="margin: 24px 0 0; font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: #A29D94">Finns på svenska och engelska</p>
-</div>
-
-</div>
-</div>
 </section>
 
-
-<section id="kollektion" style="max-width: 1360px; margin: 0 auto; padding: 24px 48px 120px">
+<section id="kollektion" style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 96px">
 <p style="margin: 0 0 48px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Collection</p>
 <div style="display: flex; flex-wrap: wrap; gap: 112px 88px">
 
@@ -276,17 +265,17 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </article>
 
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: 112px; padding: 28px 36px; background: #0F0F10; border: 1px solid rgba(232,226,214,0.12); border-left: 3px solid #B89B6A">
-<div style="flex: 1 1 420px">
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 24px 56px; margin-top: 96px; padding: 28px 36px; background: #0F0F10; border: 1px solid rgba(232,226,214,0.12); border-left: 3px solid #B89B6A">
+<div style="flex: 0 1 auto">
 <h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Hittade du inte rätt bil?</h3>
-<p style="margin: 10px 0 0; max-width: 560px; color: #DDD8CF; font-size: 15px">Berätta vad du letar efter så söker vi i vårt nätverk och hör av oss när rätt bil dyker upp.</p>
+<p style="margin: 10px 0 0; max-width: 560px; color: #DDD8CF; font-size: 15px; width: 356px; height: 54px">Berätta vad du letar efter så söker vi i vårt nätverk och hör av oss när rätt bil dyker upp.</p>
 </div>
 <a href="#kontakt" style="display: inline-block; background: #B89B6A; color: #060606; padding: 14px 28px; font-size: 10px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; text-decoration: none">Skapa bevakning</a>
 </div>
 </section>
 
 <section id="salj" style="background: #0B0B0C; border-top: 1px solid rgba(232,226,214,0.08); border-bottom: 1px solid rgba(232,226,214,0.08)">
-<div style="max-width: 1360px; margin: 0 auto; padding: 120px 48px 160px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 96px">
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Sälj din bil</p>
 <div style="display: flex; flex-wrap: wrap; gap: 96px; align-items: flex-start; margin-top: 0">
 <div style="flex: 1 1 420px; min-width: 0">
@@ -323,7 +312,7 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </div>
 </section>
 
-<section id="services" style="max-width: 1360px; margin: 0 auto; padding: 120px 48px 80px">
+<section id="services" style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 96px">
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Services</p>
 <p style="margin: 0; max-width: 560px; color: #DDD8CF; font-size: 17px">Vi erbjuder ett noga utvalt utbud av tjänster som genomförs av oss eller våra samarbetspartners. Välkommen att kontakta oss för mer information och priser.&nbsp;</p>
 <div style="max-width: 760px; margin-top: 56px">
@@ -341,11 +330,11 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </section>
 
 <footer id="kontakt" style="border-top: 1px solid rgba(232,226,214,0.08)">
-<div style="max-width: 1360px; margin: 0 auto; padding: 64px 48px 40px">
+<div style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 40px">
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Kontakt</p>
 <div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0">
-<img src="assets/grandurismo-logo.png" alt="Grandurismo" style="width: 240px; max-width: 100%; height: auto; display: block">
+<img src="/assets/grandurismo-logo.png" alt="Grandurismo" style="width: 240px; max-width: 100%; height: auto; display: block">
 <dl style="margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(232,226,214,0.12)">
 <div style="display: flex; gap: 24px; padding: 11px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 140px; color: #FFFFFF">Telefon</dt><dd style="margin: 0"><a href="tel:+46762225787" style="text-decoration: none; color: #C2BDB3">076-222 57 87</a></dd></div>
 <div style="display: flex; gap: 24px; padding: 11px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 140px; color: #FFFFFF">E-post</dt><dd style="margin: 0"><a href="mailto:richard@bremerinvest.com" style="text-decoration: none; color: #C2BDB3">richard@bremerinvest.com</a></dd></div>
@@ -374,12 +363,11 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
   var bar=document.getElementById('fastmeny'); if(!bar) return;
   var last=window.scrollY||0, hidden=false;
   function upd(){
-    var y=window.scrollY||0, past=y>760;
-    if(y>last+6) hidden=true; else if(y<last-6) hidden=false;
-    last=y;
-    bar.style.transform=(past&&!hidden)?'translateY(0)':'translateY(-100%)';
+    // Visas så fort ordinarie meny i toppen har scrollats bort, både nedåt och uppåt
+    var top=document.querySelector('#top>header'), lim=top?top.offsetTop+top.offsetHeight:200;
+    bar.style.transform=((window.scrollY||0)>lim)?'translateY(0)':'translateY(-100%)';
   }
-  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
 })();
 document.querySelectorAll('[data-gallery]').forEach(function(g){
   var s=g.querySelectorAll('[data-slide]'), c=g.querySelector('[data-count]'), i=0, x0=null;

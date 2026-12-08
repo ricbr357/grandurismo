@@ -12,10 +12,10 @@ ACCENT = '#B89B6A'
 # Kod från Instagram-widgettjänsten (t.ex. Behold/LightWidget). Tom = Instagram-rutnätet döljs på sajten.
 INSTAGRAM_EMBED = ''
 BLOBS = {
-    'a2720c582d157105ebc7a5ad744e2a87': 'assets/grandurismo-logo.png',
-    'd010940ae81b29e90eb2ecf7d6f43906': 'assets/hero.jpg',
-    'd7738b9cbe434cbae9a2eb05a98ef513': 'assets/hero.jpg',
-    '9929fd23c26933e3c227b7e7b2453f29': 'assets/hero.jpg',
+    'a2720c582d157105ebc7a5ad744e2a87': '/assets/grandurismo-logo.png',
+    'd010940ae81b29e90eb2ecf7d6f43906': '/assets/hero.jpg',
+    'd7738b9cbe434cbae9a2eb05a98ef513': '/assets/hero.jpg',
+    '9929fd23c26933e3c227b7e7b2453f29': '/assets/hero.jpg',
 }
 
 # --- delar ur designfilen ---
@@ -130,8 +130,9 @@ body = re.sub(r'<p style="position: absolute; left: 24px; bottom: 20px;[^"]*">Fo
 body = body.replace('Från [PRIS] kr', 'Pris på förfrågan')
 body = body.replace('[Gatuadress], Tranås', 'Tranås')
 assert '[' not in re.sub(r'<[^>]+>', '', body), 'platshållare kvar: ' + str(re.findall(r'\[[^\]]{1,40}\]', re.sub(r'<[^>]+>', '', body)))
-# språkväljaren visas först när den engelska versionen finns
-body = re.sub(r'<div role="group" aria-label="Välj språk".*?</div>', '', body, flags=re.S)
+# språkväljaren: SV = startsidan, EN = /en/ (den engelska sidan byggs längst ner)
+body = re.sub(r'<a href="#top" lang="sv"', '<a href="/" lang="sv" hreflang="sv"', body)
+body = re.sub(r'<a href="#top" lang="en"', '<a href="/en/" lang="en" hreflang="en"', body)
 # fasta menyn: egen klass så att skriptet kan styra den
 body = body.replace('<header aria-label="Fast meny" style="', '<header id="fastmeny" aria-label="Fast meny" style="', 1)
 
@@ -192,6 +193,8 @@ img{{max-width:100%}}
 input:focus,select:focus,textarea:focus{{outline:none;border-bottom-color:{ACCENT} !important}}
 a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:4px}}
 @media (max-width: 760px){{
+  html,body{{overflow-x:hidden}}
+  section p,section dd,section h3,section h4{{width:auto !important;height:auto !important;max-width:100% !important}}
   h1{{font-size:38px !important;letter-spacing:-0.5px !important}}
   h2{{font-size:38px !important}}
   section:not(#top){{padding-top:72px !important;padding-bottom:72px !important}}
@@ -199,13 +202,20 @@ a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:
   #top{{height:auto !important;display:flex;flex-direction:column;background:#060606 !important;overflow:hidden}}
   #top>header{{order:1}}
   #top>div:last-child{{order:2;padding-top:16px !important}}
-  #top h1{{font-size:34px !important;line-height:1.12 !important}}
-  #top>div:last-child>div{{gap:18px 28px !important;margin-top:28px !important}}
+  #top h1{{font-size:clamp(17px,5.6vw,26px) !important;line-height:1.25 !important;letter-spacing:-0.2px !important;white-space:nowrap}}
   #top>img{{order:3;position:relative !important;inset:auto !important;width:130% !important;max-width:none;height:auto !important;margin:0 0 0 -15%;object-fit:initial !important}}
   #top>div[style*="linear-gradient"]{{display:none}}
   #top header{{padding:20px !important}}
   #top nav,#fastmeny nav{{gap:12px 16px !important;font-size:10px !important;letter-spacing:1.8px !important}}
-  #fastmeny nav a:not(:first-child):not(:nth-child(2)){{display:none}}
+  /* fasta menyn i mobilen: logga + SV/EN på första raden, länkarna på andra */
+  #fastmeny>div{{padding:10px 16px !important;gap:6px 14px !important;flex-wrap:wrap !important;justify-content:flex-start !important}}
+  #fastmeny nav{{display:contents !important;font-size:9.5px !important;letter-spacing:1.4px !important;white-space:nowrap}}
+  #fastmeny img{{height:15px !important}}
+  #fastmeny>div>a{{order:1}}
+  #fastmeny nav>[role=group]{{order:2;flex:1 0 calc(100% - 160px);justify-content:flex-end;border-left:0 !important;padding-left:0 !important}}
+  #fastmeny nav>a{{order:3;font-weight:500;text-transform:uppercase;font-size:9.5px}}
+  /* knapparna under rubriken i toppen visas inte i mobilen */
+  #top>div:last-child>div{{display:none !important}}
   form{{padding:24px 20px !important}}
   ol>li{{padding-left:0 !important;padding-right:0 !important;border-left:0 !important;border-bottom:1px solid rgba(232,226,214,0.12)}}
   dl div{{flex-wrap:wrap;gap:4px 24px !important}}
@@ -220,12 +230,11 @@ a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:
   var bar=document.getElementById('fastmeny'); if(!bar) return;
   var last=window.scrollY||0, hidden=false;
   function upd(){{
-    var y=window.scrollY||0, past=y>760;
-    if(y>last+6) hidden=true; else if(y<last-6) hidden=false;
-    last=y;
-    bar.style.transform=(past&&!hidden)?'translateY(0)':'translateY(-100%)';
+    // Visas så fort ordinarie meny i toppen har scrollats bort, både nedåt och uppåt
+    var top=document.querySelector('#top>header'), lim=top?top.offsetTop+top.offsetHeight:200;
+    bar.style.transform=((window.scrollY||0)>lim)?'translateY(0)':'translateY(-100%)';
   }}
-  window.addEventListener('scroll',upd,{{passive:true}});
+  window.addEventListener('scroll',upd,{{passive:true}}); window.addEventListener('resize',upd); upd();
 }})();
 document.querySelectorAll('[data-gallery]').forEach(function(g){{
   var s=g.querySelectorAll('[data-slide]'), c=g.querySelector('[data-count]'), i=0, x0=null;
@@ -257,4 +266,70 @@ thanks = f'''<!doctype html>
 '''
 open(outdir + '/tack.html', 'w', encoding='utf-8').write(thanks)
 json.dump(cars, open(outdir + '/assets/cars.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-print('ok', len(page), 'bilar:', len(cars))
+
+# ---------------- engelska versionen: /en/ ----------------
+EN = json.load(open(os.path.join(outdir, 'data', 'site_en.json'), encoding='utf-8'))
+_T = {' '.join(k.split()): v for k, v in EN['text'].items()}
+_missing = []
+def _tr(t):
+    k = ' '.join(html.unescape(t).split())
+    if not k:
+        return None
+    if k in _T:
+        return html.escape(_T[k], quote=False)
+    m = re.fullmatch(r'(\d[\d ]*) mil', k)
+    if m:  # svensk mil -> km
+        return f"{int(m.group(1).replace(' ', '')) * 10:,}".replace(',', ' ') + ' km'
+    m = re.fullmatch(r'(\d[\d ]*) kr', k)
+    if m:
+        return 'SEK ' + m.group(1)
+    if re.search(r'[åäöÅÄÖ]', k) or re.search(r'\b(och|för|vi|din|av|med|på|till)\b', k):
+        _missing.append(k)
+    return None
+
+def to_en(pg):
+    parts = re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)', pg, flags=re.S)
+    out = []
+    for part in parts:
+        if part.startswith('<'):
+            if not (part.startswith('<script') or part.startswith('<style')):
+                def attr(mm):
+                    t = _tr(mm.group(2))
+                    return f'{mm.group(1)}="{html.escape(html.unescape(t), quote=True) if t else mm.group(2)}"'
+                part = re.sub(r'\b(alt|aria-label|placeholder|title)="([^"]*)"', attr, part)
+            out.append(part)
+        else:
+            t = _tr(part)
+            if t is None:
+                out.append(part)
+            else:
+                lead = part[:len(part) - len(part.lstrip())]
+                trail = part[len(part.rstrip()):]
+                out.append(lead + t + trail)
+    pg = ''.join(out)
+    pg = pg.replace('<html lang="sv">', '<html lang="en">', 1)
+    pg = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(EN['head']['title']), pg, count=1)
+    pg = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(EN['head']['description']), pg, count=1)
+    pg = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + html.escape(EN['head']['og:description']), pg, count=1)
+    # språkväljaren: EN markerad
+    pg = re.sub(r'(<a href="/" lang="sv" hreflang="sv") aria-current="true" style="([^"]*?)color: #FFFFFF;([^"]*?)border-bottom: 1px solid #B89B6A"',
+                r'\1 style="\2color: #C2BDB3;\3border-bottom: 1px solid transparent"', pg)
+    pg = re.sub(r'(<a href="/en/" lang="en" hreflang="en") style="([^"]*?)color: #C2BDB3;([^"]*?)border-bottom: 1px solid transparent"',
+                r'\1 aria-current="true" style="\2color: #FFFFFF;\3border-bottom: 1px solid #B89B6A"', pg)
+    pg = pg.replace('action="/tack.html"', 'action="/en/tack.html"')
+    pg = re.sub(r'href="/review/([^/"]+\.pdf)"', r'href="/review/en/\1"', pg)
+    return pg
+
+alt_links = '<link rel="alternate" hreflang="sv" href="https://grandurismo.com/">\n<link rel="alternate" hreflang="en" href="https://grandurismo.com/en/">\n'
+page = page.replace('<link rel="icon"', alt_links + '<link rel="icon"', 1)
+open(outdir + '/index.html', 'w', encoding='utf-8').write(page)
+page_en = to_en(page)
+os.makedirs(outdir + '/en', exist_ok=True)
+open(outdir + '/en/index.html', 'w', encoding='utf-8').write(page_en)
+thanks_en = (thanks.replace('<html lang="sv">', '<html lang="en">').replace('Tack – Grandurismo', 'Thank you – Grandurismo')
+             .replace('Tack för ditt meddelande', 'Thank you for your message').replace('Vi återkommer så snart vi kan.', 'We will get back to you as soon as we can.')
+             .replace('href="/"', 'href="/en/"').replace('Tillbaka till startsidan', 'Back to the home page'))
+open(outdir + '/en/tack.html', 'w', encoding='utf-8').write(thanks_en)
+if _missing:
+    print('VARNING – saknar engelsk text för:', *sorted(set(_missing)), sep='\n  ')
+print('ok', len(page), 'bilar:', len(cars), '| engelska:', len(page_en))

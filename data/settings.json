@@ -1,5 +1,12 @@
 {
-  "reviews_enabled": false,
-  "gallery_enabled": false,
-  "_info": "reviews_enabled: visa länkarna till Grandurismo Review. gallery_enabled: visa bildgalleri per bil (bilder från Collection: omslagsbild + uppladdade bilder, ej skadebilder)."
+ "reviews_enabled": false,
+ "gallery_enabled": false,
+ "_info": "reviews_enabled: visa länkarna till Grandurismo Review. gallery_enabled: visa bildgalleri per bil (bilder från Collection: omslagsbild + uppladdade bilder, ej skadebilder).",
+ "site_cars": [
+  "m5-e39",
+  "m760li-2017",
+  "760li-2008",
+  "760li-2006",
+  "sl600-r129"
+ ]
 }

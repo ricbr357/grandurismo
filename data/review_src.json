@@ -1,13 +1,13 @@
 {
  "note": "Underlag för Grandurismo Review, hämtat ur Grandurismo Collection (cars). Kostnader, kvitton och förväntat pris utelämnas medvetet.",
- "synced_at": "2026-12-07T14:27:00Z",
+ "synced_at": "2026-12-08T15:35:00Z",
  "cars": [
   {
    "id": "m5-e39",
    "model": "BMW M5 E39",
    "year": "2000",
    "miles": "19800",
-   "color": "arbon-schwarz (L0416)",
+   "color": "Carbon-schwarz (L0416)",
    "interior": "Embossleather\"Strauss\"/alll./silverstone (PO6SS)",
    "reg": "SLR370",
    "vin": "WBSDE91050GJ18373",
@@ -239,13 +239,14 @@
       ]
      ]
     }
-   }
+   },
+   "updated": "2026-12-08T14:09:43.291Z"
   },
   {
    "id": "750ial",
    "model": "BMW 750iAL",
    "year": "2001",
-   "miles": "10500",
+   "miles": "12000",
    "color": "Cosmos-schwarz (L0303)",
    "interior": "Leather, Natural/sand-beige (PV2SN)",
    "reg": "TJC259",
@@ -551,7 +552,8 @@
       ]
      ]
     }
-   }
+   },
+   "updated": "2026-12-08T14:08:32.735Z"
   },
   {
    "id": "m760li-2017",
@@ -564,7 +566,7 @@
    "vin": "WBA7H6101HG613124",
    "owners": "1",
    "description": "En unik BMW M760LI med en ägare sedan ny. Mycket smakfull färgkombination.",
-   "listPrice": "58000",
+   "listPrice": "",
    "listCur": "EUR",
    "vat": "vmb",
    "status": "plan",
@@ -623,7 +625,8 @@
     "id": "b777c9eb8ce8e06e13eea69ccdb8375f",
     "name": "WBA7H6101HG613124.pdf",
     "type": "application/pdf"
-   }
+   },
+   "updated": "2026-12-08T14:09:52.421Z"
   },
   {
    "id": "540-2003",
@@ -648,6 +651,81 @@
    "lackRep": null,
    "cond": {},
    "spec": null
+  },
+  {
+   "reg": "TRU499",
+   "vin": "WBAHN01060DK90530",
+   "owners": "",
+   "description": "",
+   "listPrice": "163000",
+   "listCur": "",
+   "vat": "vmb",
+   "private": true,
+   "coverFx": "50",
+   "coverFy": "50",
+   "cover": null,
+   "photos": [],
+   "lackRep": null,
+   "cond": {},
+   "spec": null,
+   "id": "760li-2006",
+   "model": "BMW 760Li",
+   "year": "2006",
+   "miles": "25500",
+   "color": "Azurit Black Individual",
+   "interior": "Merino Platinum Individual",
+   "status": "work",
+   "updated": "2026-12-08T15:33:05.709Z"
+  },
+  {
+   "reg": "EPO082",
+   "vin": "WBAHN01080DK91968",
+   "owners": "",
+   "description": "",
+   "listPrice": "217000",
+   "listCur": "",
+   "vat": "vmb",
+   "private": true,
+   "coverFx": "50",
+   "coverFy": "50",
+   "cover": null,
+   "photos": [],
+   "lackRep": null,
+   "cond": {},
+   "spec": null,
+   "id": "760li-2008",
+   "model": "BMW 760Li",
+   "year": "2008",
+   "miles": "13800",
+   "color": "Black Sapphire Metallic L0475",
+   "interior": "Black Nasca PU6SW",
+   "status": "stock",
+   "updated": "2026-12-08T15:32:56.609Z"
+  },
+  {
+   "reg": "TRA376",
+   "vin": "WDB1290761F126631",
+   "owners": "2",
+   "description": "",
+   "listPrice": "425000",
+   "listCur": "",
+   "vat": "vmb",
+   "private": true,
+   "coverFx": "50",
+   "coverFy": "50",
+   "cover": null,
+   "photos": [],
+   "lackRep": null,
+   "cond": {},
+   "spec": null,
+   "id": "sl600-r129",
+   "model": "Mercedes SL600",
+   "year": "1996",
+   "miles": "13500",
+   "color": "Azurit Blue Metallic 366U",
+   "interior": "Palomino Brown (264A)",
+   "status": "work",
+   "updated": "2026-12-08T14:36:59.829Z"
   }
  ]
 }

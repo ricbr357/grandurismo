@@ -27,9 +27,15 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
   h2{font-size:38px !important}
   section:not(#top){padding-top:72px !important;padding-bottom:72px !important}
   section,footer>div,header>div,section>div{padding-left:20px !important;padding-right:20px !important}
-  #top{height:640px !important}
+  #top{height:auto !important;display:flex;flex-direction:column;background:#060606 !important;overflow:hidden}
+  #top>header{order:1}
+  #top>div:last-child{order:2;padding-top:16px !important}
+  #top h1{font-size:34px !important;line-height:1.12 !important}
+  #top>div:last-child>div{gap:18px 28px !important;margin-top:28px !important}
+  #top>img{order:3;position:relative !important;inset:auto !important;width:130% !important;max-width:none;height:auto !important;margin:0 0 0 -15%;object-fit:initial !important}
+  #top>div[style*="linear-gradient"]{display:none}
   #top header{padding:20px !important}
-  #top nav,#fastmeny nav{gap:14px 18px !important;font-size:10px !important}
+  #top nav,#fastmeny nav{gap:12px 16px !important;font-size:10px !important;letter-spacing:1.8px !important}
   #fastmeny nav a:not(:first-child):not(:nth-child(2)){display:none}
   form{padding:24px 20px !important}
   ol>li{padding-left:0 !important;padding-right:0 !important;border-left:0 !important;border-bottom:1px solid rgba(232,226,214,0.12)}
@@ -68,10 +74,10 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </nav>
 </header>
 <div style="position: relative; text-align: center; padding: 72px 24px 0">
-<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 58px; line-height: 1.08; letter-spacing: -1px; color: #FFFFFF">Utvalda klassiska bilar och tjänster<br><span style="font-style: italic">för bilentusiaster</span></h1>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 48px; line-height: 1.1; letter-spacing: -0.8px; color: #FFFFFF">Utvalda klassiska bilar och tjänster<br><span style="font-style: italic">för bilentusiaster</span></h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 56px; margin-top: 40px; font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase">
-<a href="#kollektion" style="text-decoration: none; padding-bottom: 10px; border-bottom: 1px solid rgba(232,226,214,0.35)">Se kollektionen</a>
-<a href="#salj" style="text-decoration: none; padding-bottom: 10px; border-bottom: 1px solid #B89B6A">Sälj din bil</a>
+<a href="#kollektion" style="text-decoration: none; padding-bottom: 10px; border-bottom: 1px solid #B89B6A">Våra bilar</a>
+<a href="#salj" style="text-decoration: none; padding-bottom: 10px; border-bottom: 1px solid #B89B6A">Gratis värdering av din bil</a>
 </div>
 </div>
 </section>
@@ -80,9 +86,9 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 <div style="text-align: left; max-width: 860px; margin: 0">
 <p style="margin: 0 0 32px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Om oss</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 64px; line-height: 1.04; letter-spacing: -1px; color: #FFFFFF">Grandurismo<br><span lang="en" style="font-style: italic">– your classic car partner</span></h2>
-<p style="margin: 36px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Grandurismo startades med ambitionen att bygga långsiktiga relationer och skapa nöjda, återkommande kunder – det är så vi vill arbeta, och så vill vi bli den naturliga samlingspunkten för entusiaster.</p>
-<p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Vi köper och säljer utvalda bilar, förädlar dem och tar hand om dem genom Grandurismo Services. Vår specialitet är klassiska BMW fram till årsmodell 2010 – modeller vi har många års erfarenhet av och känner in i minsta detalj.</p>
-<p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Vi guidar dig genom hela köpet och finns kvar efteråt, med råd, service och omsorg om bilen. Vi köper och byter också in klassiska BMW och erbjuder alltid en <a href="#salj" style="color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #B89B6A">kostnadsfri värdering av din bil</a>.</p>
+<p style="margin: 36px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Grandurismo startades med ambitionen att alltid eftersträva nöjda och återkommande kunder – det är så vi vill arbeta, och så vill vi bli den naturliga samlingspunkten för bilentusiaster.</p>
+<p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Vi köper och säljer utvalda bilar, förädlar dem och tar hand om dem genom <a href="#services" style="color: rgb(255, 255, 255); text-decoration: none; border-bottom: 1px solid rgb(184, 155, 106)">Grandurismo Services</a>. Vår specialitet är klassiska BMW-modellerna fram till årsmodell 2010 <br>men uppskattar även andra klassiska bilmodeller från andra bilmärken.</p>
+<p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Vi guidar dig genom hela köpet och finns kvar efteråt, med råd, service och omsorg om bilen. Vi köper och byter också in klassiska BMW och andra entusiastbilar och erbjuder alltid en <a href="#salj" style="color: rgb(255, 255, 255); text-decoration: none; border-bottom: 1px solid rgb(184, 155, 106)">kostnadsfri värdering av din bil</a>.</p>
 <p style="margin: 20px 0 0; max-width: 680px; color: #DDD8CF; font-size: 17px">Som ett led i detta har vi tagit fram <a href="#review" style="color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #B89B6A">Grandurismo Review</a> – ett omfattande protokoll som beskriver bilens skick, dokumentation, historik och utrustning. Det följer med alla bilar som Grandurismo representerar.</p>
 </div>
 
@@ -92,40 +98,40 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 <div style="max-width: 1360px; margin: 0 auto; padding: 96px 48px 160px">
 
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">GRANDURISMO PROCESS</p><div>
-<p style="margin: 28px 0 0; max-width: 520px; color: #DDD8CF; font-size: 17px">Ett omfattande, signerat protokoll som följer med alla bilar Grandurismo representerar. Du vet exakt vad du köper – innan du köper.</p><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 56px">
+<p style="margin: 28px 0 0; max-width: 520px; color: #DDD8CF; font-size: 17px">Grandurismo eftersträvar alltid en trygg försäljningsprocess både för dig som säljare och köpare.&nbsp;</p><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 56px">
 
 
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12)">
 <li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 0">
-<p style="margin: 0; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #A29D94">Före</p>
+
 <p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">1.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Urval</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px">Låga mil, god historik och originalitet. Vi väljer noggrannt ut viilka bilar som ingår i Grandurismo Collection.&nbsp;</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 181px; height: 100px">Låga mil, god historik och originalitet. Vi är selektiva med vilka bilar som ingår i Grandurismo Collection.&nbsp;</p>
 </li>
 <li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-<p style="margin: 0; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #A29D94">Före</p>
+
 <p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">2.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Förädling</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px">Service, reparationer och rekond tar bilen till det skick den förtjänar.</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 191px; height: 57px">Grandurismo förädlar bilen genom service, reparationer och rekond.</p>
 </li>
 <li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-<p style="margin: 0; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #A29D94">Före</p>
+
 <p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">3.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Review</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px">Bilen ftogoraferas och dess skick dokumenteras noggrant och summeras i en rapport.&nbsp;</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 205px; height: 98px">Bilen ftogoraferas och dess skick dokumenteras noggrant och summeras i ett besiktningsprotokoll.&nbsp;</p>
 </li>
 <li style="flex: 1 1 200px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-<p style="margin: 0; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #A29D94">Affären</p>
+
 <p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">4.</p>
 <h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Försäljning</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px">Bilen och dess Review möter nästa ägare, i Sverige eller utomlands.</p>
+<p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 199px; height: 98px">Vi guidar dig som köpare genom hela affären och bistår med information och support för att genomföra köpet.&nbsp;</p>
 </li>
 <li style="flex: 1 1 200px; min-width: 0; padding: 32px 0 8px 28px; border-left: 1px solid rgba(232,226,214,0.12)">
-<p style="margin: 0; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #A29D94">Efter</p>
+
 <p style="margin: 20px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">5.</p>
-<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Långsiktig partner</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px">Rekond, keramisk lackförsegling och skyddsfilm via <a href="#services" style="color: #E8E2D6; text-decoration: none; border-bottom: 1px solid rgba(232,226,214,0.35)">Grandurismo Services</a>.</p>
+<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Långsiktig partner</h4><p style="margin: 0; color: #C2BDB3; font-size: 14px; width: 212px; height: 106px">Vi följer upp köpet och bidrar med rådgivning.&nbsp; Efter köpet kan vi även erbjuda&nbsp; tjänster för att hålla din bil i bästa skick genom&nbsp;<a href="#services" style="color: rgb(232, 226, 214); text-decoration: none; border-bottom: 1px solid rgba(232, 226, 214, 0.35)">Grandurismo Services</a>.</p>
+
 </li>
 </ol>
 </div>
@@ -134,10 +140,10 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 <div style="flex: 1 1 460px; min-width: 0">
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Review</p>
 
-<p style="margin: 28px 0 0; max-width: 520px; color: #DDD8CF; font-size: 17px">Ett omfattande, signerat protokoll som följer med alla bilar Grandurismo representerar.&nbsp;</p>
+<p style="margin: 28px 0 0; max-width: 520px; color: #DDD8CF; font-size: 17px; width: 486px; height: 105px">Ett omfattande besiktningsprotokoll följer med alla bilar Grandurismo representerar för att ge dig en så komplett bild av bilen som möjligt.&nbsp;</p>
 <dl style="margin: 48px 0 0; padding: 0; border-top: 1px solid rgba(232,226,214,0.12)">
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Skick</dt><dd style="margin: 0; color: #C2BDB3">Kaross, lack, interiör, drivlina och chass samt felkodsavläsningi</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Lackmätning</dt><dd style="margin: 0; color: #C2BDB3">Komplett lackmätningsrapport genomförd med professionell lackmätarte</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Skick</dt><dd style="margin: 0; color: #C2BDB3">Kaross, lack, interiör, drivlina och chassi samt felkodsavläsning</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Lackmätning</dt><dd style="margin: 0; color: #C2BDB3">Komplett lackmätningsrapport genomförd med professionell lackmätare</dd></div>
 <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Utrustning</dt><dd style="margin: 0; color: #C2BDB3">Fabriksspecifikation verifierad mot chassinumret</dd></div>
 <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Historik</dt><dd style="margin: 0; color: #C2BDB3">Bilder på servicebok samt infromation om servicestatus</dd></div>
 <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Dokumentation</dt><dd style="margin: 0; color: #C2BDB3">Bilder på hela bilen samt bilder på eventuella brister</dd></div>
@@ -150,7 +156,7 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </section>
 
 
-<section id="kollektion" style="max-width: 1360px; margin: 0 auto; padding: 24px 48px 200px">
+<section id="kollektion" style="max-width: 1360px; margin: 0 auto; padding: 24px 48px 120px">
 <p style="margin: 0 0 48px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Collection</p>
 <div style="display: flex; flex-wrap: wrap; gap: 112px 88px">
 
@@ -168,7 +174,7 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 <dl style="margin: 28px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12); border-bottom: 1px solid rgba(232,226,214,0.12)">
 <div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">2000</dd></div>
 <div style="flex: 1 1 100px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Miltal</dt><dd style="margin: 4px 0 0; color: #FFFFFF">19 800 mil</dd></div>
-<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">arbon-schwarz</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Carbon-schwarz</dd></div>
 <div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Inredning</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Embossleather&quot;Strauss&quot;/alll./silverstone</dd></div>
 </dl>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: 24px; font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase">
@@ -184,32 +190,9 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 32px">
 <div>
 <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #B89B6A">No. 2</p>
-<h3 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">BMW 750iAL</h3>
-</div>
-<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">Pris på förfrågan</p>
-</div>
-<dl style="margin: 28px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12); border-bottom: 1px solid rgba(232,226,214,0.12)">
-<div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">2001</dd></div>
-<div style="flex: 1 1 100px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Miltal</dt><dd style="margin: 4px 0 0; color: #FFFFFF">10 500 mil</dd></div>
-<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Cosmos-schwarz</dd></div>
-<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Inredning</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Leather, Natural/sand-beige</dd></div>
-</dl>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: 24px; font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase">
-<span></span>
-<a href="#kontakt" style="text-decoration: none; padding-bottom: 8px; border-bottom: 1px solid rgba(232,226,214,0.35)">Intresseanmälan</a>
-</div>
-</article>
-
-<article style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
-<div data-car-media="" style="position: relative; height: 400px; background: #0F0F10; display: flex; align-items: center; justify-content: center">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 40px; letter-spacing: 0.5px; color: #C2BDB3">Inkommande</p>
-</div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 32px">
-<div>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #B89B6A">No. 3</p>
 <h3 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">BMW M760Li</h3>
 </div>
-<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">58 000 €</p>
+<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">Pris på förfrågan</p>
 </div>
 <dl style="margin: 28px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12); border-bottom: 1px solid rgba(232,226,214,0.12)">
 <div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">2017</dd></div>
@@ -229,16 +212,62 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 32px">
 <div>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #B89B6A">No. 4</p>
-<h3 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">BMW 540</h3>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #B89B6A">No. 3</p>
+<h3 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">BMW 760Li</h3>
 </div>
-<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">Pris på förfrågan</p>
+<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">217 000 kr</p>
 </div>
 <dl style="margin: 28px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12); border-bottom: 1px solid rgba(232,226,214,0.12)">
-<div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">2003</dd></div>
-<div style="flex: 1 1 100px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Miltal</dt><dd style="margin: 4px 0 0; color: #FFFFFF">15 400 mil</dd></div>
-<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Sapphire Black</dd></div>
-<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Inredning</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Cinnamon Brown</dd></div>
+<div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">2008</dd></div>
+<div style="flex: 1 1 100px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Miltal</dt><dd style="margin: 4px 0 0; color: #FFFFFF">13 800 mil</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Black Sapphire Metallic</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Inredning</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Black Nasca</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: 24px; font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase">
+<span></span>
+<a href="#kontakt" style="text-decoration: none; padding-bottom: 8px; border-bottom: 1px solid rgba(232,226,214,0.35)">Intresseanmälan</a>
+</div>
+</article>
+
+<article style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div data-car-media="" style="position: relative; height: 400px; background: #0F0F10; display: flex; align-items: center; justify-content: center">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 40px; letter-spacing: 0.5px; color: #C2BDB3">Inkommande</p>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 32px">
+<div>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #B89B6A">No. 4</p>
+<h3 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">BMW 760Li</h3>
+</div>
+<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">163 000 kr</p>
+</div>
+<dl style="margin: 28px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12); border-bottom: 1px solid rgba(232,226,214,0.12)">
+<div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">2006</dd></div>
+<div style="flex: 1 1 100px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Miltal</dt><dd style="margin: 4px 0 0; color: #FFFFFF">25 500 mil</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Azurit Black Individual</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Inredning</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Merino Platinum Individual</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: 24px; font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase">
+<span></span>
+<a href="#kontakt" style="text-decoration: none; padding-bottom: 8px; border-bottom: 1px solid rgba(232,226,214,0.35)">Intresseanmälan</a>
+</div>
+</article>
+
+<article style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div data-car-media="" style="position: relative; height: 400px; background: #0F0F10; display: flex; align-items: center; justify-content: center">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 40px; letter-spacing: 0.5px; color: #C2BDB3">Inkommande</p>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 32px">
+<div>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #B89B6A">No. 5</p>
+<h3 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">Mercedes SL600</h3>
+</div>
+<p style="margin: 0; font-size: 18px; color: #FFFFFF; white-space: nowrap">425 000 kr</p>
+</div>
+<dl style="margin: 28px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12); border-bottom: 1px solid rgba(232,226,214,0.12)">
+<div style="flex: 1 1 100px; padding: 16px 16px 16px 0"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Årsmodell</dt><dd style="margin: 4px 0 0; color: #FFFFFF">1996</dd></div>
+<div style="flex: 1 1 100px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Miltal</dt><dd style="margin: 4px 0 0; color: #FFFFFF">13 500 mil</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Färg</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Azurit Blue Metallic</dd></div>
+<div style="flex: 2 1 150px; padding: 16px; border-left: 1px solid rgba(232,226,214,0.12)"><dt style="font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Inredning</dt><dd style="margin: 4px 0 0; color: #FFFFFF">Palomino Brown</dd></div>
 </dl>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: 24px; font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase">
 <span></span>
@@ -247,9 +276,12 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 </article>
 
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 80px; padding-top: 32px; border-top: 1px solid rgba(232,226,214,0.12); color: #C2BDB3">
-<p style="margin: 0">Söker du en bil som inte finns här? Vi letar i vårt nätverk.</p>
-<a href="#kontakt" style="font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; text-decoration: none; padding-bottom: 8px; border-bottom: 1px solid #B89B6A">Bevaka en bil</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: 112px; padding: 28px 36px; background: #0F0F10; border: 1px solid rgba(232,226,214,0.12); border-left: 3px solid #B89B6A">
+<div style="flex: 1 1 420px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Hittade du inte rätt bil?</h3>
+<p style="margin: 10px 0 0; max-width: 560px; color: #DDD8CF; font-size: 15px">Berätta vad du letar efter så söker vi i vårt nätverk och hör av oss när rätt bil dyker upp.</p>
+</div>
+<a href="#kontakt" style="display: inline-block; background: #B89B6A; color: #060606; padding: 14px 28px; font-size: 10px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; text-decoration: none">Skapa bevakning</a>
 </div>
 </section>
 
@@ -258,13 +290,13 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Sälj din bil</p>
 <div style="display: flex; flex-wrap: wrap; gap: 96px; align-items: flex-start; margin-top: 0">
 <div style="flex: 1 1 420px; min-width: 0">
-<p style="margin: 0; max-width: 480px; color: #DDD8CF; font-size: 17px">Vi köper och byter in klassiska BMW och andra premiumbilar med god historik. Du får alltid en kostnadsfri värdering.</p>
-<p style="margin: 56px 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Vi söker aktivt</p>
+<p style="margin: 0; max-width: 480px; color: #c2bdb3; font-size: 17px">Vi köper och byter in klassiska BMW och andra premiumbilar med god historik. Du får alltid en kostnadsfri värdering.</p>
+<p style="margin: 40px 0 20px; color: #c2bdb3; font-size: 17px">Vi söker aktivt</p>
 <dl style="margin: 0; padding: 0; border-top: 1px solid rgba(232,226,214,0.12)">
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #FFFFFF">BMW</dt><dd style="margin: 0; color: #C2BDB3"><span style="color: #FFFFFF">E3, E9, E24, E28, E34, E38, E39, E36, E46, E60, E61 och E90</span><br>Vårt främsta fokus är M-bilar och specialmodeller, men alla bilar med ovanstående karosser är intressanta om de är i mycket bra skick och har lågt miltal.</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #FFFFFF">Mercedes-Benz</dt><dd style="margin: 0; color: #C2BDB3"><span style="color: #FFFFFF">R129</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #FFFFFF">Porsche</dt><dd style="margin: 0; color: #C2BDB3"><span style="color: #FFFFFF">996, 997 och 991</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #FFFFFF">Inbyte</dt><dd style="margin: 0; color: #C2BDB3">Vi byter mer än gärna in din bil mot någon av bilarna vi har i lager.</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #c2bdb3">BMW</dt><dd style="margin: 0; color: #ffffff; width: 388px; height: 149px"><span style="color: rgb(255, 255, 255)">Specialitet: E38, E39 och E46<br></span>Vi söker även: E9, E28, E31, E34, E60, E61 och E92<br>Vårt främsta fokus är M-bilar och specialmodeller, <br>men alla bilar med ovanstående karosser är av intresse om de är i mycket bra skick och har lågt miltal.<br></dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #c2bdb3">Mercedes-Benz</dt><dd style="margin: 0; color: #ffffff"><span style="color: #FFFFFF">R129</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #c2bdb3">Porsche</dt><dd style="margin: 0; color: #ffffff"><span style="color: #FFFFFF">996, 997 och 991</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 150px; color: #c2bdb3">Inbyte</dt><dd style="margin: 0; color: #ffffff; width: 298px; height: 57px">Vi byter mer än gärna in din bil mot någon av bilarna vi har i lager.</dd></div>
 </dl>
 </div>
 <form name="salj-din-bil" method="POST" action="/tack.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" aria-label="Sälj din bil" style="flex: 1 1 520px; min-width: 0; border: 1px solid rgba(184,155,106,0.35); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
@@ -293,36 +325,18 @@ a:focus-visible,button:focus-visible{outline:1px solid #B89B6A;outline-offset:4p
 
 <section id="services" style="max-width: 1360px; margin: 0 auto; padding: 120px 48px 80px">
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Grandurismo Services</p>
-<p style="margin: 0; max-width: 560px; color: #DDD8CF; font-size: 17px">Samma omsorg som våra egna bilar får. Rekond, lackskydd och skyddsfilm för alla märken och årsmodeller.</p>
-<ol style="margin: 56px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12)">
-<li style="flex: 1 1 260px; min-width: 0; padding: 32px 28px 8px 0; display: flex; flex-direction: column">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">1.</p>
-<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Car Care</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; flex-grow: 1">Rekond och detailing in- och utvändigt – från grundlig tvätt till lackkorrigering och läderbehandling.</p>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(232,226,214,0.12)"><span style="color: #FFFFFF; font-size: 14px">Pris på förfrågan</span><a href="#kontakt" style="font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid rgba(232,226,214,0.35)">Boka</a></div>
-</li>
-<li style="flex: 1 1 260px; min-width: 0; padding: 32px 28px 8px 28px; border-left: 1px solid rgba(232,226,214,0.12); display: flex; flex-direction: column">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">2.</p>
-<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">Ceramic Pro</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; flex-grow: 1">Keramiskt lackskydd för djup glans och en bil som är lättare att hålla ren, år efter år.</p>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(232,226,214,0.12)"><span style="color: #FFFFFF; font-size: 14px">Pris på förfrågan</span><a href="#kontakt" style="font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid rgba(232,226,214,0.35)">Boka</a></div>
-</li>
-<li style="flex: 1 1 260px; min-width: 0; padding: 32px 0 8px 28px; border-left: 1px solid rgba(232,226,214,0.12); display: flex; flex-direction: column">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">3.</p>
-<h4 style="margin: 16px 0 8px; font-size: 13px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: #FFFFFF">PPF</h4>
-<p style="margin: 0; color: #C2BDB3; font-size: 14px; flex-grow: 1">Osynlig skyddsfilm mot stenskott och repor – på fronten, utsatta partier eller hela bilen.</p>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(232,226,214,0.12)"><span style="color: #FFFFFF; font-size: 14px">Pris på förfrågan</span><a href="#kontakt" style="font-size: 10px; font-weight: 500; letter-spacing: 3.5px; text-transform: uppercase; text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid rgba(232,226,214,0.35)">Boka</a></div>
-</li>
-</ol>
-<div style="max-width: 680px; margin-top: 80px">
-<p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: #B89B6A">Övriga tjänster</p>
+<p style="margin: 0; max-width: 560px; color: #DDD8CF; font-size: 17px">Vi erbjuder ett noga utvalt utbud av tjänster som genomförs av oss eller våra samarbetspartners. Välkommen att kontakta oss för mer information och priser.&nbsp;</p>
+<div style="max-width: 760px; margin-top: 56px">
 <dl style="margin: 0; padding: 0; border-top: 1px solid rgba(232,226,214,0.12)">
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Rekond</dt><dd style="margin: 0; color: #C2BDB3">Rekondtjänster för att hålla din bil i toppskick&nbsp;</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Ceramic Pro</dt><dd style="margin: 0; color: #C2BDB3">Keramiskt lackskydd med produkter från italienska Labocosmetica&nbsp;</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">PPF</dt><dd style="margin: 0; color: #C2BDB3">Osynlig skyddsfilm mot stenskott och repor</dd></div>
 <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Läderrenovering</dt><dd style="margin: 0; color: #C2BDB3">Rengöring, färgning och reparation av slitet läder</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Lackmätning</dt><dd style="margin: 0; color: #C2BDB3">Rapport inför köp eller försäljning</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Lackmätning</dt><dd style="margin: 0; color: #C2BDB3">Lackmätningsrapport baserad på lackmätning med NexDiag lackmätare&nbsp;</dd></div>
 <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Service</dt><dd style="margin: 0; color: #C2BDB3">Enklare service hos oss, större jobb via våra partners</dd></div>
-<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Felkodsavläsning</dt><dd style="margin: 0; color: #C2BDB3">Diagnos och avläsning av felkoder</dd></div>
+<div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(232,226,214,0.12)"><dt style="flex: 0 0 180px; color: #FFFFFF">Felkodsavläsning</dt><dd style="margin: 0; color: #C2BDB3">Diagnos och avläsning av felkoder med Autel felkodsläsare&nbsp;</dd></div>
 </dl>
-<p style="margin: 24px 0 0; font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase"><a href="#kontakt" style="text-decoration: none; color: #E8E2D6; padding-bottom: 6px; border-bottom: 1px solid #B89B6A">Pris på förfrågan</a></p>
+<p style="margin: 24px 0 0; font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase"><a href="#kontakt" style="text-decoration: none; color: #E8E2D6; padding-bottom: 6px; border-bottom: 1px solid #B89B6A">Pris och mer information på förfrågan</a></p>
 </div>
 </section>
 

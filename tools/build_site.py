@@ -45,7 +45,9 @@ if os.path.exists(_srcfile):
     def _miles(m):
         return (f'{int(m):,}'.replace(',', ' ') + ' mil') if str(m).isdigit() else ''
     def _clean(t):
-        return re.sub(r'\s*\([A-Z0-9]{4,6}\)\s*$', '', t or '').strip()
+        # tar bort färg-/klädselkod på slutet, med eller utan parentes: (L0475), PU6SW, 366U, (264A)
+        t = re.sub(r'\s*\([A-Z0-9]{3,6}\)\s*$', '', t or '')
+        return re.sub(r'\s+\b(?=[A-Z0-9]*\d)[A-Z0-9]{3,6}\s*$', '', t).strip()
     def _price(c):
         if str(c.get('listPrice', '')).isdigit():
             amt = f"{int(c['listPrice']):,}".replace(',', ' ')
@@ -65,13 +67,19 @@ if os.path.exists(_srcfile):
             out.append({'src': f'/assets/cars/{c["id"]}/{n:02d}.{ext}', 'alt': (r.get('cap') or c['model'])})
         return out
     STATUS = {'plan': 'Inkommande', 'stock': 'I lager', 'work': 'Under förädling', 'sale': 'Till salu'}
-    _src = [c for c in json.load(open(_srcfile, encoding='utf-8'))['cars'] if not c.get('private') and c.get('status') != 'sold']
+    _all = json.load(open(_srcfile, encoding='utf-8'))['cars']
+    if SETTINGS.get('site_cars'):
+        # Handplockat urval och ordning (data/settings.json -> site_cars)
+        _byid = {c['id']: c for c in _all}
+        _src = [_byid[i] for i in SETTINGS['site_cars'] if i in _byid]
+    else:
+        _src = [c for c in _all if not c.get('private') and c.get('status') != 'sold']
     cars = []
     for i, c in enumerate(_src, 1):
         pdf = os.path.join(outdir, 'review', c['id'] + '.pdf')
         cars.append({'no': str(i), 'model': c['model'], 'year': c['year'], 'miles': _miles(c['miles']),
-                     'color': _clean(c['color']), 'interior': _clean(c['interior']), 'price': _price(c),
-                     'status': STATUS.get(c.get('status'), ''),
+                     'color': _clean(c['color']) or '–', 'interior': _clean(c['interior']) or '–', 'price': _price(c),
+                     'status': 'Inkommande',
                      'review': ('/review/' + c['id'] + '.pdf') if (os.path.exists(pdf) and SETTINGS['reviews_enabled']) else '#',
                      'images': _gallery(c) if SETTINGS['gallery_enabled'] else []})
 
@@ -188,9 +196,15 @@ a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:
   h2{{font-size:38px !important}}
   section:not(#top){{padding-top:72px !important;padding-bottom:72px !important}}
   section,footer>div,header>div,section>div{{padding-left:20px !important;padding-right:20px !important}}
-  #top{{height:640px !important}}
+  #top{{height:auto !important;display:flex;flex-direction:column;background:#060606 !important;overflow:hidden}}
+  #top>header{{order:1}}
+  #top>div:last-child{{order:2;padding-top:16px !important}}
+  #top h1{{font-size:34px !important;line-height:1.12 !important}}
+  #top>div:last-child>div{{gap:18px 28px !important;margin-top:28px !important}}
+  #top>img{{order:3;position:relative !important;inset:auto !important;width:130% !important;max-width:none;height:auto !important;margin:0 0 0 -15%;object-fit:initial !important}}
+  #top>div[style*="linear-gradient"]{{display:none}}
   #top header{{padding:20px !important}}
-  #top nav,#fastmeny nav{{gap:14px 18px !important;font-size:10px !important}}
+  #top nav,#fastmeny nav{{gap:12px 16px !important;font-size:10px !important;letter-spacing:1.8px !important}}
   #fastmeny nav a:not(:first-child):not(:nth-child(2)){{display:none}}
   form{{padding:24px 20px !important}}
   ol>li{{padding-left:0 !important;padding-right:0 !important;border-left:0 !important;border-bottom:1px solid rgba(232,226,214,0.12)}}

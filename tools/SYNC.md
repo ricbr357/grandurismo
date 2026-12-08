@@ -16,6 +16,11 @@ Regler för vad som blir publikt (beslut 2026-12-07)
 - PDF:en skapas med Collections egen buildPdf, utan avsnitten "Utförda åtgärder och kostnader" och "Kvitton";
   prisrutan visar bara "Pris i rapporten" (listPrice).
 
+Inställningar (`data/settings.json`)
+- `reviews_enabled`: false = länkarna till Grandurismo Review döljs och /review/* ger 404. Användaren säger till när de ska på.
+- `gallery_enabled`: false = bildytan visar bilens status (t.ex. "Inkommande"). true = galleri per bil med omslagsbild
+  och uppladdade bilder från Collection (ej skadebilder, `cat == "dmg"`). Bilderna kopieras från `data/blobs` till `assets/cars/<id>/`.
+
 Steg
 1. Läs `synced_at` i `data/review_src.json`. Fråga `cars` efter dokument med `updated > synced_at`.
    Inga träffar → klart, gör ingenting.

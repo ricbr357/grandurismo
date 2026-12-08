@@ -30,6 +30,12 @@ for m in re.finditer(r'\{\s*no:\s*(\d+),(.*?)\}', script, re.S):
         car[k] = v
     cars.append(car)
 
+SETTINGS = {'reviews_enabled': True, 'gallery_enabled': False}
+import os
+_setf = os.path.join(outdir, 'data', 'settings.json')
+if os.path.exists(_setf):
+    SETTINGS.update(json.load(open(_setf, encoding='utf-8')))
+
 # Bilarna och Grandurismo Review styrs av data/review_src.json (hämtad från Grandurismo Collection).
 # PDF:erna skapas av tools/render_reviews.py i review/ (svenska) och review/en/ (engelska).
 import os
@@ -44,6 +50,19 @@ if os.path.exists(_srcfile):
             amt = f"{int(c['listPrice']):,}".replace(',', ' ')
             return amt + (' €' if c.get('listCur') == 'EUR' else ' kr')
         return 'Pris på förfrågan'
+    import shutil
+    def _gallery(c):
+        refs = ([c['cover']] if c.get('cover') else []) + [p for p in c.get('photos', []) if p.get('cat') != 'dmg']
+        out, d = [], os.path.join(outdir, 'assets', 'cars', c['id'])
+        for n, r in enumerate(refs, 1):
+            hit = [f for f in os.listdir(os.path.join(outdir, 'data', 'blobs')) if f.split('.')[0] == r.get('id')]
+            if not hit:
+                continue
+            os.makedirs(d, exist_ok=True)
+            ext = hit[0].rsplit('.', 1)[-1]
+            shutil.copy(os.path.join(outdir, 'data', 'blobs', hit[0]), os.path.join(d, f'{n:02d}.{ext}'))
+            out.append({'src': f'/assets/cars/{c["id"]}/{n:02d}.{ext}', 'alt': (r.get('cap') or c['model'])})
+        return out
     STATUS = {'plan': 'Inkommande', 'stock': 'I lager', 'work': 'Under förädling', 'sale': 'Till salu'}
     _src = [c for c in json.load(open(_srcfile, encoding='utf-8'))['cars'] if not c.get('private') and c.get('status') != 'sold']
     cars = []
@@ -51,7 +70,9 @@ if os.path.exists(_srcfile):
         pdf = os.path.join(outdir, 'review', c['id'] + '.pdf')
         cars.append({'no': str(i), 'model': c['model'], 'year': c['year'], 'miles': _miles(c['miles']),
                      'color': _clean(c['color']), 'interior': _clean(c['interior']), 'price': _price(c),
-                     'status': STATUS.get(c.get('status'), ''), 'review': ('/review/' + c['id'] + '.pdf') if os.path.exists(pdf) else '#'})
+                     'status': STATUS.get(c.get('status'), ''),
+                     'review': ('/review/' + c['id'] + '.pdf') if (os.path.exists(pdf) and SETTINGS['reviews_enabled']) else '#',
+                     'images': _gallery(c) if SETTINGS['gallery_enabled'] else []})
 
 def expand_cars(m):
     tpl = m.group(1)
@@ -59,8 +80,18 @@ def expand_cars(m):
     for car in cars:
         t = tpl
         for k, v in car.items():
-            t = re.sub(r'\{\{\s*car\.' + k + r'\s*\}\}', html.escape(v), t)
+            if isinstance(v, str): t = re.sub(r"\{\{\s*car\." + k + r"\s*\}\}", html.escape(v), t)
         # Grandurismo Review: dölj länken tills en riktig rapport finns
+        imgs = car.get('images') or []
+        if imgs:
+            slides = ''.join(f'<img src="{html.escape(i["src"])}" alt="{html.escape(i["alt"])}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{1 if k == 0 else 0};transition:opacity .4s" data-slide>' for k, i in enumerate(imgs))
+            nav = ('' if len(imgs) < 2 else
+                   '<button type="button" data-prev aria-label="Föregående bild" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(232,226,214,.35);background:rgba(6,6,6,.55);color:#fff;cursor:pointer">&#8249;</button>'
+                   '<button type="button" data-next aria-label="Nästa bild" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(232,226,214,.35);background:rgba(6,6,6,.55);color:#fff;cursor:pointer">&#8250;</button>'
+                   f'<p data-count style="position:absolute;right:16px;bottom:12px;margin:0;font-size:11px;letter-spacing:2px;color:#fff;background:rgba(6,6,6,.55);padding:2px 8px">1 / {len(imgs)}</p>')
+            t = re.sub(r'<div data-car-media=""[^>]*>.*?</div>',
+                       f'<div data-gallery role="region" aria-roledescription="bildgalleri" aria-label="Bilder på {html.escape(car["model"])}" tabindex="0" style="position: relative; height: 400px; background: #0F0F10; overflow: hidden">{slides}{nav}</div>',
+                       t, count=1, flags=re.S)
         if car.get('review', '#') in ('', '#'):
             t = re.sub(r'<a href="[^"]*" target="_blank" rel="noopener"[^>]*>Öppna Grandurismo Review.*?</a>', '<span></span>', t, flags=re.S)
         out.append(t)
@@ -181,11 +212,21 @@ a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:
   }}
   window.addEventListener('scroll',upd,{{passive:true}});
 }})();
+document.querySelectorAll('[data-gallery]').forEach(function(g){{
+  var s=g.querySelectorAll('[data-slide]'), c=g.querySelector('[data-count]'), i=0, x0=null;
+  function go(n){{ if(s.length<2) return; s[i].style.opacity=0; i=(n+s.length)%s.length; s[i].style.opacity=1; if(c) c.textContent=(i+1)+' / '+s.length; }}
+  var p=g.querySelector('[data-prev]'), n=g.querySelector('[data-next]');
+  if(p) p.addEventListener('click',function(){{go(i-1)}}); if(n) n.addEventListener('click',function(){{go(i+1)}});
+  g.addEventListener('keydown',function(e){{ if(e.key==='ArrowLeft') go(i-1); if(e.key==='ArrowRight') go(i+1); }});
+  g.addEventListener('touchstart',function(e){{x0=e.touches[0].clientX}},{{passive:true}});
+  g.addEventListener('touchend',function(e){{ if(x0===null) return; var d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>40) go(i+(d<0?1:-1)); x0=null; }});
+}});
 </script>
 </body>
 </html>
 '''
 open(outdir + '/index.html', 'w', encoding='utf-8').write(page)
+open(outdir + '/_redirects', 'w', encoding='utf-8').write('' if SETTINGS['reviews_enabled'] else '/review/*  /  404!\n')
 
 thanks = f'''<!doctype html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

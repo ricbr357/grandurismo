@@ -8,7 +8,8 @@
     "interior": "Embossleather\"Strauss\"/alll./silverstone",
     "price": "Pris på förfrågan",
     "status": "Inkommande",
-    "review": "/review/m5-e39.pdf"
+    "review": "#",
+    "images": []
   },
   {
     "no": "2",
@@ -19,7 +20,8 @@
     "interior": "Leather, Natural/sand-beige",
     "price": "Pris på förfrågan",
     "status": "Inkommande",
-    "review": "/review/750ial.pdf"
+    "review": "#",
+    "images": []
   },
   {
     "no": "3",
@@ -30,7 +32,8 @@
     "interior": "Indiv. full leather/rauch-weiss",
     "price": "58 000 €",
     "status": "Inkommande",
-    "review": "/review/m760li-2017.pdf"
+    "review": "#",
+    "images": []
   },
   {
     "no": "4",
@@ -41,6 +44,7 @@
     "interior": "Cinnamon Brown",
     "price": "Pris på förfrågan",
     "status": "Inkommande",
-    "review": "/review/540-2003.pdf"
+    "review": "#",
+    "images": []
   }
 ]

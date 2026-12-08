@@ -134,9 +134,8 @@ option{background:#0C0C0C;color:#E8E2D6}
 <div style="display: flex; flex-wrap: wrap; gap: 112px 88px">
 <sc-for list="{{ cars }}" as="car" hint-placeholder-count="4">
 <article style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
-<div style="position: relative; height: 400px; background: #0F0F10">
-<p style="position: absolute; left: 24px; top: 20px; margin: 0; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: {{accent}}">{{ car.status }}</p>
-<p style="position: absolute; left: 24px; bottom: 20px; margin: 0; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #4A4742">Foto · [{{ car.model }}]</p>
+<div data-car-media="" style="position: relative; height: 400px; background: #0F0F10; display: flex; align-items: center; justify-content: center">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 40px; letter-spacing: 0.5px; color: #C2BDB3">{{ car.status }}</p>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 32px">
 <div>
@@ -203,7 +202,7 @@ option{background:#0C0C0C;color:#E8E2D6}
 
 <section id="services" style="max-width: 1360px; margin: 0 auto; padding: 120px 48px 80px">
 <p style="margin: 0 0 28px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: {{accent}}">Grandurismo Services</p>
-<p style="margin: 0; max-width: 560px; color: #DDD8CF; font-size: 17px">Samma omsorg som våra egna bilar får. Rekond, lackskydd och skyddsfilm för alla märken och årsmodeller – i vår lokal i Tranås.</p>
+<p style="margin: 0; max-width: 560px; color: #DDD8CF; font-size: 17px">Samma omsorg som våra egna bilar får. Rekond, lackskydd och skyddsfilm för alla märken och årsmodeller.</p>
 <ol style="margin: 56px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(232,226,214,0.12)">
 <li style="flex: 1 1 260px; min-width: 0; padding: 32px 28px 8px 0; display: flex; flex-direction: column">
 <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; line-height: 1; color: #FFFFFF">1.</p>
@@ -258,15 +257,9 @@ option{background:#0C0C0C;color:#E8E2D6}
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #C2BDB3">Meddelande<textarea rows="2" style="border: 0; border-bottom: 1px solid rgba(232,226,214,0.2); padding: 6px 0; font-size: 15px; font-weight: 300; letter-spacing: 0.3px; text-transform: none; color: #FFFFFF; background: transparent; resize: vertical"></textarea></label>
 <button type="button" style="margin-top: 2px; background: {{accent}}; color: #060606; border: 0; padding: 14px; font-size: 10px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; cursor: pointer">Skicka</button>
 </form>
-<div id="instagram-feed" style="margin-top: 32px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px"><p style="margin: 0; font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: #C2BDB3">Instagram</p><a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" style="font-size: 13px; text-decoration: none; color: #E8E2D6">@grandurismos</a></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-<a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" aria-label="Öppna Instagram" style="display: block; aspect-ratio: 1 / 1; background: #121214"></a><a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" aria-label="Öppna Instagram" style="display: block; aspect-ratio: 1 / 1; background: #121214"></a><a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" aria-label="Öppna Instagram" style="display: block; aspect-ratio: 1 / 1; background: #121214"></a><a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" aria-label="Öppna Instagram" style="display: block; aspect-ratio: 1 / 1; background: #121214"></a><a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" aria-label="Öppna Instagram" style="display: block; aspect-ratio: 1 / 1; background: #121214"></a><a href="https://www.instagram.com/grandurismos/" target="_blank" rel="noopener" aria-label="Öppna Instagram" style="display: block; aspect-ratio: 1 / 1; background: #121214"></a>
 </div>
 </div>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(232,226,214,0.08); font-size: 11px; letter-spacing: 1px; color: #A29D94"><span>© 2027 Grandurismo · En del av Bremer Invest</span><span>grandurismo.se</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(232,226,214,0.08); font-size: 11px; letter-spacing: 1px; color: #A29D94"><span>© 2026 Grandurismo AB · Sweden</span></div>
 </div>
 </footer>
 </div>

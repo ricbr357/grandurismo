@@ -15,6 +15,7 @@ BLOBS = {
     'a2720c582d157105ebc7a5ad744e2a87': 'assets/grandurismo-logo.png',
     'd010940ae81b29e90eb2ecf7d6f43906': 'assets/hero.jpg',
     'd7738b9cbe434cbae9a2eb05a98ef513': 'assets/hero.jpg',
+    '9929fd23c26933e3c227b7e7b2453f29': 'assets/hero.jpg',
 }
 
 # --- delar ur designfilen ---

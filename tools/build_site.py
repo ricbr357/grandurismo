@@ -210,7 +210,7 @@ a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:
   /* fasta menyn i mobilen: logga + SV/EN på första raden, länkarna på andra */
   #fastmeny>div{{padding:10px 16px !important;gap:6px 14px !important;flex-wrap:wrap !important;justify-content:flex-start !important}}
   #fastmeny nav{{display:contents !important;font-size:9.5px !important;letter-spacing:1.4px !important;white-space:nowrap}}
-  #fastmeny img{{height:15px !important}}
+  #fastmeny img{{height:17px !important}}
   #fastmeny>div>a{{order:1}}
   #fastmeny nav>[role=group]{{order:2;flex:1 0 calc(100% - 160px);justify-content:flex-end;border-left:0 !important;padding-left:0 !important}}
   #fastmeny nav>a{{order:3;font-weight:500;text-transform:uppercase;font-size:9.5px}}

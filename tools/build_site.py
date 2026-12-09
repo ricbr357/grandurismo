@@ -180,7 +180,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grandurismo – utvalda klassiska bilar och tjänster för bilentusiaster</title>
 <meta name="description" content="Grandurismo köper, förädlar och säljer klassiska BMW fram till årsmodell 2010. Varje bil levereras med Grandurismo Review. Kostnadsfri värdering av din bil.">
-<meta property="og:title" content="Grandurismo – your classic car partner">
+<meta property="og:title" content="Grandurismo">
 <meta property="og:description" content="Utvalda klassiska bilar och tjänster för bilentusiaster.">
 <meta property="og:image" content="/assets/hero.jpg">
 <link rel="icon" href="/assets/grandurismo-logo.png">

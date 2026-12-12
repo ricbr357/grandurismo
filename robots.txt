@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tack.html
+Disallow: /en/tack.html
+
+Sitemap: https://grandurismo.com/sitemap.xml

@@ -169,6 +169,47 @@ def fix_form(m):
 
 body = re.sub(r'<form aria-label=.*?</form>', fix_form, body, flags=re.S)
 
+# --- SEO: sektionsrubrikerna (små guldetiketter) blir riktiga h2 utan att utseendet ändras ---
+body = re.sub(r'<p (style="margin: 0 0 (?:28|48)px; font-size: 13px; font-weight: 500; letter-spacing: 5px; text-transform: uppercase; color: [^"]*")>([^<]+)</p>',
+              r'<h2 data-label \1>\2</h2>', body)
+body = re.sub(r'<h2 (style="[^"]*font-size: 13px[^"]*")>', r'<h2 data-label \1>', body)
+
+# --- SEO: strukturerad data (schema.org) ---
+SITE = 'https://grandurismo.com'
+def _num(s):
+    d = re.sub(r'\D', '', s or '')
+    return int(d) if d else None
+_offers = []
+for c in cars:
+    item = {'@type': 'Car', 'name': c['model'], 'brand': {'@type': 'Brand', 'name': c['model'].split()[0]},
+            'vehicleModelDate': c['year'], 'url': SITE + '/#kollektion'}
+    km = _num(c['miles'])
+    if km: item['mileageFromOdometer'] = {'@type': 'QuantitativeValue', 'value': km * 10, 'unitCode': 'KMT'}
+    if c['color'] not in ('', '–'): item['color'] = c['color']
+    if c['interior'] not in ('', '–'): item['vehicleInteriorColor'] = c['interior']
+    m = re.fullmatch(r'([\d ]+) (kr|€)', c['price'] or '')
+    if m:
+        item['offers'] = {'@type': 'Offer', 'price': _num(m.group(1)), 'priceCurrency': 'SEK' if m.group(2) == 'kr' else 'EUR',
+                          'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/UsedCondition'}
+    _offers.append(item)
+LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {'@type': 'AutoDealer', '@id': SITE + '/#foretag', 'name': 'Grandurismo', 'legalName': 'Grandurismo AB', 'url': SITE + '/',
+     'logo': SITE + '/assets/grandurismo-logo.png', 'image': SITE + '/assets/hero.jpg',
+     'description': 'Grandurismo köper, förädlar och säljer klassiska BMW fram till årsmodell 2010 samt erbjuder rekond, keramiskt lackskydd, PPF, läderrenovering, lackmätning och service.',
+     'telephone': '+46762225787', 'areaServed': {'@type': 'Country', 'name': 'Sverige'},
+     'address': {'@type': 'PostalAddress', 'addressLocality': 'Tranås', 'addressRegion': 'Jönköpings län', 'addressCountry': 'SE'},
+     'sameAs': ['https://www.instagram.com/grandurismos/', 'https://www.facebook.com/grandurismo'],
+     'knowsAbout': ['BMW M5 E39', 'BMW E38', 'BMW E46', 'BMW M-modeller', 'Mercedes-Benz R129', 'Porsche 911'],
+     'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n}} for n in
+                    ['Kostnadsfri värdering av bil', 'Inköp och inbyte av klassisk bil', 'Rekond', 'Keramiskt lackskydd', 'PPF lackskyddsfilm', 'Läderrenovering', 'Lackmätning', 'Service', 'Felkodsavläsning']]},
+    {'@type': 'WebSite', '@id': SITE + '/#webbplats', 'url': SITE + '/', 'name': 'Grandurismo', 'inLanguage': ['sv', 'en'], 'publisher': {'@id': SITE + '/#foretag'}},
+    {'@type': 'ItemList', 'name': 'Grandurismo Collection – bilar till salu', 'itemListElement':
+     [{'@type': 'ListItem', 'position': i + 1, 'item': it} for i, it in enumerate(_offers)]},
+  ]}
+LD_JSON = json.dumps(LD, ensure_ascii=False).replace('</', '<\\/')
+
 # --- head-delar ---
 fonts = '\n'.join(re.findall(r'<link[^>]*>', helmet))
 style = re.search(r'<style>(.*?)</style>', helmet, re.S).group(1).strip()
@@ -178,11 +219,19 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grandurismo – utvalda klassiska bilar och tjänster för bilentusiaster</title>
-<meta name="description" content="Grandurismo köper, förädlar och säljer klassiska BMW fram till årsmodell 2010. Varje bil levereras med Grandurismo Review. Kostnadsfri värdering av din bil.">
-<meta property="og:title" content="Grandurismo">
-<meta property="og:description" content="Utvalda klassiska bilar och tjänster för bilentusiaster.">
-<meta property="og:image" content="/assets/hero.jpg">
+<title>Klassiska BMW till salu, inköp och värdering | Grandurismo</title>
+<meta name="description" content="Grandurismo köper, förädlar och säljer klassiska BMW och M-bilar fram till årsmodell 2010. Varje bil levereras med ett komplett besiktningsprotokoll. Sälj din bil – kostnadsfri värdering.">
+<link rel="canonical" href="https://grandurismo.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grandurismo">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:url" content="https://grandurismo.com/">
+<meta property="og:title" content="Grandurismo – klassiska BMW och tjänster för bilentusiaster">
+<meta property="og:description" content="Utvalda klassiska bilar och tjänster för bilentusiaster. Kostnadsfri värdering av din bil.">
+<meta property="og:image" content="https://grandurismo.com/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060606">
+<script type="application/ld+json">{LD_JSON}</script>
 <link rel="icon" href="/assets/grandurismo-logo.png">
 {fonts}
 <style>
@@ -196,7 +245,7 @@ a:focus-visible,button:focus-visible{{outline:1px solid {ACCENT};outline-offset:
   html,body{{overflow-x:hidden}}
   section p,section dd,section h3,section h4{{width:auto !important;height:auto !important;max-width:100% !important}}
   h1{{font-size:38px !important;letter-spacing:-0.5px !important}}
-  h2{{font-size:38px !important}}
+  h2:not([data-label]){{font-size:38px !important}}
   section:not(#top){{padding-top:72px !important;padding-bottom:72px !important}}
   section,footer>div,header>div,section>div{{padding-left:20px !important;padding-right:20px !important}}
   #top{{height:auto !important;display:flex;flex-direction:column;background:#060606 !important;overflow:hidden}}
@@ -311,6 +360,10 @@ def to_en(pg):
     pg = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(EN['head']['title']), pg, count=1)
     pg = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(EN['head']['description']), pg, count=1)
     pg = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + html.escape(EN['head']['og:description']), pg, count=1)
+    pg = pg.replace('<link rel="canonical" href="https://grandurismo.com/">', '<link rel="canonical" href="https://grandurismo.com/en/">')
+    pg = pg.replace('<meta property="og:url" content="https://grandurismo.com/">', '<meta property="og:url" content="https://grandurismo.com/en/">')
+    pg = pg.replace('<meta property="og:locale" content="sv_SE">', '<meta property="og:locale" content="en_GB">')
+    pg = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(EN['head']['og:title']), pg, count=1)
     # språkväljaren: EN markerad
     pg = re.sub(r'(<a href="/" lang="sv" hreflang="sv") aria-current="true" style="([^"]*?)color: #FFFFFF;([^"]*?)border-bottom: 1px solid #B89B6A"',
                 r'\1 style="\2color: #C2BDB3;\3border-bottom: 1px solid transparent"', pg)
@@ -320,7 +373,9 @@ def to_en(pg):
     pg = re.sub(r'href="/review/([^/"]+\.pdf)"', r'href="/review/en/\1"', pg)
     return pg
 
-alt_links = '<link rel="alternate" hreflang="sv" href="https://grandurismo.com/">\n<link rel="alternate" hreflang="en" href="https://grandurismo.com/en/">\n'
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_pages.py'), encoding='utf-8').read())
+page = main_links(page)
+alt_links = '<link rel="alternate" hreflang="sv" href="https://grandurismo.com/">\n<link rel="alternate" hreflang="en" href="https://grandurismo.com/en/">\n<link rel="alternate" hreflang="x-default" href="https://grandurismo.com/">\n'
 page = page.replace('<link rel="icon"', alt_links + '<link rel="icon"', 1)
 open(outdir + '/index.html', 'w', encoding='utf-8').write(page)
 page_en = to_en(page)
@@ -332,4 +387,14 @@ thanks_en = (thanks.replace('<html lang="sv">', '<html lang="en">').replace('Tac
 open(outdir + '/en/tack.html', 'w', encoding='utf-8').write(thanks_en)
 if _missing:
     print('VARNING – saknar engelsk text för:', *sorted(set(_missing)), sep='\n  ')
+_sub = build_subpages(page)
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+open(outdir + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /tack.html\nDisallow: /en/tack.html\n\nSitemap: https://grandurismo.com/sitemap.xml\n')
+_alts = ('<xhtml:link rel="alternate" hreflang="sv" href="https://grandurismo.com/"/>'
+         '<xhtml:link rel="alternate" hreflang="en" href="https://grandurismo.com/en/"/>')
+open(outdir + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + ''.join(f'<url><loc>{u}</loc><lastmod>{_today}</lastmod>{_alts}</url>\n' for u in ['https://grandurismo.com/', 'https://grandurismo.com/en/'])
+    + ''.join(f'<url><loc>https://grandurismo.com{u}</loc><lastmod>{_today}</lastmod></url>\n' for u in _sub)
+    + '</urlset>\n')
 print('ok', len(page), 'bilar:', len(cars), '| engelska:', len(page_en))

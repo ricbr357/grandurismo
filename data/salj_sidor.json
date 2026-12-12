@@ -1,0 +1,397 @@
+{
+ "_om": "Säljsidor för sökordsoptimering. Varje modell blir en egen sida på grandurismo.com/salj/<slug>/ med värderingsformulär. 'match' = ord som kopplar bilar till salu i Grandurismo Collection till sidan. 'aktiv': false = sidan byggs inte (vilande).",
+ "hub": {
+  "path": "/salj-din-bil/",
+  "title": "Sälja klassisk BMW? Kostnadsfri värdering | Grandurismo",
+  "description": "Vill du sälja din BMW, M-bil, Mercedes SL eller Porsche 911? Grandurismo köper klassiska premiumbilar med låga mil och god historik. Få en kostnadsfri värdering.",
+  "h1": "Sälj din bil till Grandurismo",
+  "lead": "Vi köper klassiska BMW, M-bilar och utvalda premiumbilar med låga mil och god historik. Skicka in några uppgifter om din bil så återkommer vi personligen med en kostnadsfri värdering.",
+  "body": [
+   "Grandurismo är specialiserade på klassiska BMW fram till årsmodell 2010. Vi vet vad bilarna är värda, vilka detaljer som påverkar priset och vad som skiljer en bra bil från en riktigt bra. Därför kan vi ge en realistisk värdering – och en trygg affär.",
+   "Vårt främsta fokus är M-bilar och specialmodeller, men alla bilar av karosserna nedan är intressanta om de är i mycket bra skick och har lågt miltal. Vi tar också gärna din bil i inbyte mot någon av bilarna vi har i lager."
+  ]
+ },
+ "steg": [
+  [
+   "Skicka uppgifter",
+   "Fyll i registreringsnummer, miltal och gärna några bilder. Ju mer vi vet om skick och historik, desto bättre värdering."
+  ],
+  [
+   "Kostnadsfri värdering",
+   "Vi går igenom uppgifterna och återkommer personligen med en värdering baserad på aktuell marknad och bilens skick."
+  ],
+  [
+   "Trygg affär",
+   "Känns värderingen rätt ses vi, går igenom bilen tillsammans och gör affären enkel – försäljning eller inbyte."
+  ]
+ ],
+ "faq": [
+  [
+   "Kostar värderingen något?",
+   "Nej, värderingen är alltid kostnadsfri."
+  ],
+  [
+   "Vad behöver ni för att värdera bilen?",
+   "Registreringsnummer, miltal, servicehistorik och gärna bilder räcker för en första värdering. Har du kvitton, servicebok eller annan dokumentation är det ett stort plus."
+  ],
+  [
+   "Vilka bilar köper ni?",
+   "Klassiska BMW fram till årsmodell 2010 – särskilt M-bilar och specialmodeller – samt Mercedes-Benz SL R129 och Porsche 911 av generationerna 996, 997 och 991. Bilen bör vara i mycket bra skick och ha lågt miltal."
+  ],
+  [
+   "Tar ni bilar i inbyte?",
+   "Ja, vi byter mer än gärna in din bil mot någon av bilarna vi har i lager."
+  ]
+ ],
+ "modeller": [
+  {
+   "slug": "bmw-m5-e39",
+   "namn": "BMW M5 E39",
+   "kort": "M5 E39",
+   "marke": "BMW",
+   "match": [
+    "M5 E39"
+   ],
+   "title": "Sälja BMW M5 E39? Kostnadsfri värdering | Grandurismo",
+   "description": "Vill du sälja din BMW M5 E39? Vi köper M5 E39 med låga mil och dokumenterad historik. Få en kostnadsfri värdering av din M5 – vi återkommer personligen.",
+   "lead": "M5 E39 är en av de mest eftertraktade moderna klassikerna från BMW M – och en av våra favoriter. Vi köper välskötta exemplar med låga mil och dokumenterad historik, och ger dig en kostnadsfri värdering.",
+   "fakta": "Tillverkad 1998–2003 med S62-motorn – en 4,9-liters V8 på 400 hk – och alltid med sexväxlad manuell låda.",
+   "varde": "Värdet på en M5 E39 avgörs främst av miltal, servicehistorik, originalitet och skick. Bilar med fullständig servicebok, få ägare och originallack värderas betydligt högre. Vi tittar särskilt på VANOS, kamkedjespännare, oljeförbrukning, rost i underrede och vid domkraftsfästen samt att utrustning och färgkombination stämmer med fabriksspecifikationen.",
+   "lista": [
+    "Låga mil och fullständig servicehistorik",
+    "Originallack och originalutförande",
+    "Eftertraktade färger och individualutförande",
+    "Komplett dokumentation och kvitton"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-e39",
+   "namn": "BMW 5-serie E39",
+   "kort": "E39",
+   "marke": "BMW",
+   "match": [
+    "540",
+    "530",
+    "528",
+    "535",
+    "E39"
+   ],
+   "title": "Sälja BMW E39 540i eller 530i? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW 5-serie E39 – 540i, 535i, 530i och Touring – i mycket bra skick med låga mil. Få en kostnadsfri värdering av din E39.",
+   "lead": "E39 räknas av många som den bästa 5-serien BMW har byggt. Vi köper välskötta E39 i mycket bra skick och med låga mil – sedan som Touring – och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW 5-serie E39 tillverkades 1995–2004. Mest eftersökta är 540i med V8, särskilt med manuell låda eller M Sportpaket, men även välskötta 530i och 535i är intressanta.",
+   "varde": "Miltal, servicehistorik och skick är det som påverkar värdet mest. Vi tittar särskilt på kylsystem, främre hjulupphängning, rost vid hjulhus och domkraftsfästen samt elektronik. Originalutförande, M Sportpaket och ovanliga färgkombinationer höjer värdet.",
+   "lista": [
+    "540i, 535i och 530i – sedan och Touring",
+    "M Sportpaket och Individual-utförande",
+    "Låga mil och komplett servicebok",
+    "Rostfria och originala bilar"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-e38",
+   "namn": "BMW 7-serie E38",
+   "kort": "E38",
+   "marke": "BMW",
+   "match": [
+    "E38",
+    "740",
+    "750",
+    "735",
+    "728",
+    "L7"
+   ],
+   "title": "Sälja BMW E38 740i eller 750i? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW 7-serie E38 – 740i, 750i V12, långa versioner och L7 – med låga mil och god historik. Få en kostnadsfri värdering av din E38.",
+   "lead": "E38 är för många den vackraste 7-serien någonsin – och en av våra specialiteter. Vi köper välskötta E38 med låga mil, från 740i till 750iL V12, och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW 7-serie E38 tillverkades 1994–2001 med V8- och V12-motorer, i normal och lång version. Ovanliga utföranden som L7 och Individual-bilar är särskilt intressanta.",
+   "varde": "Servicehistorik, miltal och elektronikens funktion påverkar värdet mest. Vi tittar särskilt på kylsystem, nivåreglering, instrumentets pixelfel, rost och att komfortutrustning fungerar. Låga mil, fullständig historik och fin färgkombination höjer värdet.",
+   "lista": [
+    "740i, 740iL, 750i och 750iL",
+    "L7, Individual och Protection",
+    "Komplett servicehistorik",
+    "Fungerande komfortutrustning"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-m3-e46",
+   "namn": "BMW M3 E46",
+   "kort": "M3 E46",
+   "marke": "BMW",
+   "match": [
+    "M3 E46",
+    "M3 CSL"
+   ],
+   "title": "Sälja BMW M3 E46? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW M3 E46 – coupé, cabriolet och CSL – med låga mil och god historik. Få en kostnadsfri värdering av din M3 E46.",
+   "lead": "M3 E46 med den högvarviga S54-motorn är en given framtida klassiker. Vi köper välskötta M3 E46 med låga mil – coupé, cabriolet och CSL – och ger dig en kostnadsfri värdering.",
+   "fakta": "M3 E46 tillverkades 2000–2006 med S54, en 3,2-liters rak sexa på 343 hk, och fanns med sexväxlad manuell låda eller SMG II. Specialmodellen M3 CSL är särskilt eftertraktad.",
+   "varde": "Manuell låda, låga mil och dokumenterat byte av vevstakslager höjer värdet tydligt. Vi tittar särskilt på vevstakslager, VANOS, bakre subframe-infästningar på coupén och rost, samt att bilen är i originalutförande.",
+   "lista": [
+    "Coupé, cabriolet och CSL",
+    "Manuell låda eller välskött SMG",
+    "Dokumenterade vevstakslager och subframe-åtgärder",
+    "Låga mil och originalskick"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-m5-e60-e61",
+   "namn": "BMW M5 E60 och E61",
+   "kort": "M5 E60",
+   "marke": "BMW",
+   "match": [
+    "M5 E60",
+    "M5 E61",
+    "M6"
+   ],
+   "title": "Sälja BMW M5 E60 eller M5 Touring E61? Värdering | Grandurismo",
+   "description": "Vi köper BMW M5 E60, M5 Touring E61 och M6 med V10-motor och god historik. Få en kostnadsfri värdering av din M5.",
+   "lead": "M5 E60 med sin V10-motor är en av de mest speciella M-bilarna som gjorts. Vi köper välskötta M5 E60, M5 Touring E61 och M6 – och ger dig en kostnadsfri värdering.",
+   "fakta": "M5 E60 och E61 tillverkades 2005–2010 med S85, en 5,0-liters V10 på 507 hk. M5 Touring E61 är ovanlig och särskilt eftertraktad.",
+   "varde": "Dokumenterat byte av vevstakslager och fullständig servicehistorik höjer värdet tydligt. Vi tittar särskilt på vevstakslager, gasspjällsmotorer, SMG-lådan och felkoder.",
+   "lista": [
+    "M5 E60 och M5 Touring E61",
+    "M6 E63 och E64",
+    "Dokumenterade vevstakslager",
+    "Låga mil och komplett historik"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-m3-e92",
+   "namn": "BMW M3 E90, E92 och E93",
+   "kort": "M3 E92",
+   "marke": "BMW",
+   "match": [
+    "M3 E9",
+    "M3 E92",
+    "M3 E90",
+    "M3 E93"
+   ],
+   "title": "Sälja BMW M3 E92, E90 eller E93? Värdering | Grandurismo",
+   "description": "Vi köper BMW M3 E92, E90 och E93 med V8-motor, låga mil och god historik. Få en kostnadsfri värdering av din M3.",
+   "lead": "M3 E92 är den enda M3:an med V8-motor. Vi köper välskötta M3 E90, E92 och E93 med låga mil och ger dig en kostnadsfri värdering.",
+   "fakta": "M3 E90/E92/E93 tillverkades 2007–2013 med S65, en 4,0-liters V8 på 420 hk, med manuell låda eller DCT.",
+   "varde": "Manuell låda, låga mil och dokumenterade vevstakslager höjer värdet. Vi tittar särskilt på vevstakslager, gasspjällsmotorer, felkoder och servicehistorik.",
+   "lista": [
+    "Coupé, sedan och cabriolet",
+    "Manuell låda eller DCT",
+    "Specialmodeller som GTS och CRT",
+    "Låga mil och komplett historik"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-e31",
+   "namn": "BMW 8-serie E31",
+   "kort": "E31",
+   "marke": "BMW",
+   "match": [
+    "E31",
+    "850",
+    "840"
+   ],
+   "title": "Sälja BMW 850i, 850CSi eller 840Ci E31? Värdering | Grandurismo",
+   "description": "Vi köper BMW 8-serie E31 – 850i, 850Ci, 850CSi och 840Ci – med god historik. Få en kostnadsfri värdering av din E31.",
+   "lead": "8-serien E31 är en av BMW:s mest spektakulära gran turismo-bilar. Vi köper välskötta E31 – från 840Ci till 850CSi – och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW 8-serie E31 tillverkades 1989–1999 med V8- och V12-motorer. 850CSi och bilar med manuell låda är särskilt eftertraktade.",
+   "varde": "Elektronikens funktion, servicehistorik och skick påverkar värdet mest. Vi tittar särskilt på motorns och lådans skick, elsystem, rost och dokumentation.",
+   "lista": [
+    "850i, 850Ci och 850CSi",
+    "840Ci",
+    "Manuell låda",
+    "Komplett servicehistorik"
+   ],
+   "aktiv": true
+  },
+  {
+   "slug": "bmw-e46",
+   "namn": "BMW 3-serie E46",
+   "kort": "E46",
+   "marke": "BMW",
+   "match": [
+    "330",
+    "328",
+    "325",
+    "E46"
+   ],
+   "title": "Sälja BMW E46 330Ci eller 330i? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW 3-serie E46 i mycket bra skick med låga mil – 330Ci, 330i, cabriolet och Touring. Få en kostnadsfri värdering av din E46.",
+   "lead": "E46 är en av BMW:s mest uppskattade 3-serier. Vi köper välskötta E46 med låga mil – särskilt sexcylindriga 330Ci, 330i och cabrioleter – och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW 3-serie E46 tillverkades 1998–2006 som sedan, coupé, cabriolet och Touring. Mest intressanta är sexcylindriga modeller med M Sportpaket.",
+   "varde": "Skick, miltal och servicehistorik påverkar mest. Vi tittar särskilt på kylsystem, vevhusventilation, bakre subframe, rost och att suffletten fungerar på cabrioleter. Låga mil, M Sportpaket och originalskick höjer värdet.",
+   "lista": [
+    "330Ci, 330i och 328i",
+    "Cabriolet och coupé",
+    "M Sportpaket",
+    "Låga mil och komplett historik"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "bmw-m5-e34",
+   "namn": "BMW M5 E34",
+   "kort": "M5 E34",
+   "marke": "BMW",
+   "match": [
+    "M5 E34"
+   ],
+   "title": "Sälja BMW M5 E34? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW M5 E34 – sedan och Touring – med god historik. Få en kostnadsfri värdering av din M5 E34 från en BMW-specialist.",
+   "lead": "M5 E34 är den sista M5:an med rak sexcylindrig motor. Vi köper välskötta exemplar – sedan och Touring – och ger dig en kostnadsfri värdering.",
+   "fakta": "M5 E34 tillverkades 1988–1995 med S38-motorn, först som 3,6 liter och senare som 3,8 liter. M5 Touring tillverkades i mycket begränsat antal.",
+   "varde": "Historik, originalitet och rostfritt skick är avgörande. Vi tittar särskilt på motorns skick och servicehistorik, rost, och att bilen har sina originaldetaljer. Touring, 3,8-liter och sena utföranden är särskilt eftertraktade.",
+   "lista": [
+    "3,6 och 3,8 liter",
+    "Sedan och Touring",
+    "Dokumenterad historik",
+    "Originaldetaljer och rostfritt skick"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "bmw-m3-e36",
+   "namn": "BMW M3 E36",
+   "kort": "M3 E36",
+   "marke": "BMW",
+   "match": [
+    "M3 E36"
+   ],
+   "title": "Sälja BMW M3 E36? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW M3 E36 – coupé, sedan och cabriolet – i originalskick med god historik. Få en kostnadsfri värdering av din M3 E36.",
+   "lead": "M3 E36 har blivit en klassiker i sin egen rätt. Vi köper välskötta M3 E36 i originalskick – coupé, sedan och cabriolet – och ger dig en kostnadsfri värdering.",
+   "fakta": "M3 E36 tillverkades 1992–1999, först med 3,0-litersmotor och från 1995 som M3 3.2 Evolution.",
+   "varde": "Originalitet är avgörande – många E36 har modifierats. Vi tittar särskilt på rost, bakre subframe-infästningar, VANOS och servicehistorik. Omodifierade bilar med låga mil och fin historik värderas högst.",
+   "lista": [
+    "3,0 och 3,2 Evolution",
+    "Coupé, sedan och cabriolet",
+    "Omodifierat originalskick",
+    "Låga mil och dokumentation"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "bmw-m5-e28",
+   "namn": "BMW M5 E28",
+   "kort": "M5 E28",
+   "marke": "BMW",
+   "match": [
+    "M5 E28",
+    "E28"
+   ],
+   "title": "Sälja BMW M5 E28 eller E28? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW M5 E28 och välbevarade 5-serie E28. Få en kostnadsfri värdering av din klassiska BMW från en specialist.",
+   "lead": "M5 E28 är den första M5:an och en av de mest ikoniska BMW-modellerna. Vi köper M5 E28 och välbevarade E28 – och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW 5-serie E28 tillverkades 1981–1988. M5 E28 byggdes 1985–1988 med den M1-härledda sexcylindriga motorn.",
+   "varde": "På en bil i den här åldern är historik, rostfritt skick och originalitet allt. Vi tittar på kaross och underrede, motorns skick, dokumentation och hur väl bilen bevarats.",
+   "lista": [
+    "M5 E28 och 535i",
+    "Välbevarade originalbilar",
+    "Rostfri kaross",
+    "Lång dokumenterad historik"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "bmw-e24-m635csi",
+   "namn": "BMW 6-serie E24 och M635CSi",
+   "kort": "E24",
+   "marke": "BMW",
+   "match": [
+    "E24",
+    "M635",
+    "635"
+   ],
+   "title": "Sälja BMW M635CSi eller 635CSi E24? Kostnadsfri värdering | Grandurismo",
+   "description": "Vi köper BMW 6-serie E24 – M635CSi, 635CSi och 628CSi – i välbevarat skick. Få en kostnadsfri värdering av din E24.",
+   "lead": "E24 är en av de vackraste coupéerna BMW har byggt. Vi köper välbevarade E24 – särskilt M635CSi och 635CSi – och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW 6-serie E24 tillverkades 1976–1989. M635CSi med den M1-härledda sexcylindriga motorn är den mest eftertraktade versionen.",
+   "varde": "Rost, originalitet och historik avgör värdet. Vi tittar särskilt på kaross och underrede, motorns skick och att interiör och utrustning är original.",
+   "lista": [
+    "M635CSi och 635CSi",
+    "Välbevarade originalbilar",
+    "Rostfri kaross",
+    "Dokumenterad historik"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "bmw-e9",
+   "namn": "BMW E9 3.0 CS och CSL",
+   "kort": "E9",
+   "marke": "BMW",
+   "match": [
+    "E9",
+    "3.0 CS",
+    "CSL",
+    "2800 CS"
+   ],
+   "title": "Sälja BMW E9 3.0 CS, CSi eller CSL? Värdering | Grandurismo",
+   "description": "Vi köper BMW E9 – 2800 CS, 3.0 CS, 3.0 CSi och CSL – i välbevarat eller fint restaurerat skick. Få en kostnadsfri värdering.",
+   "lead": "E9-coupén är en av de mest eftertraktade klassiska BMW-modellerna. Vi köper välbevarade och fint restaurerade E9 och ger dig en kostnadsfri värdering.",
+   "fakta": "BMW E9 tillverkades 1968–1975 som 2800 CS, 3.0 CS, 3.0 CSi och den lättviktiga 3.0 CSL.",
+   "varde": "Karossens skick och restaureringens kvalitet är avgörande, liksom matchande nummer och dokumentation. Vi tittar noga på rost, tidigare reparationer och historik.",
+   "lista": [
+    "2800 CS, 3.0 CS, CSi och CSL",
+    "Matchande nummer",
+    "Dokumenterade restaureringar",
+    "Rostfria originalbilar"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "mercedes-sl-r129",
+   "namn": "Mercedes-Benz SL R129",
+   "kort": "SL R129",
+   "marke": "Mercedes-Benz",
+   "match": [
+    "SL600",
+    "SL500",
+    "SL 600",
+    "SL 500",
+    "R129",
+    "SL320"
+   ],
+   "title": "Sälja Mercedes SL500 eller SL600 R129? Värdering | Grandurismo",
+   "description": "Vi köper Mercedes-Benz SL R129 – SL500, SL600 och SL320 – med låga mil och god historik. Få en kostnadsfri värdering av din SL.",
+   "lead": "Mercedes-Benz SL R129 är en tidlös klassiker. Vi köper välskötta SL500, SL600 och SL320 med låga mil och god historik, och ger dig en kostnadsfri värdering.",
+   "fakta": "SL R129 tillverkades 1989–2001. V12-versionen SL600 och välutrustade SL500 är särskilt eftertraktade.",
+   "varde": "Servicehistorik, miltal och funktionen hos taket påverkar värdet mest. Vi tittar särskilt på suffletten och dess hydraulik, kabelstammen på tidiga bilar, rost och att hardtopen följer med.",
+   "lista": [
+    "SL600 V12 och SL500",
+    "SL320 och SL280",
+    "Fungerande sufflett och hardtop",
+    "Låga mil och komplett historik"
+   ],
+   "aktiv": false
+  },
+  {
+   "slug": "porsche-911-996-997-991",
+   "namn": "Porsche 911 996, 997 och 991",
+   "kort": "Porsche 911",
+   "marke": "Porsche",
+   "match": [
+    "996",
+    "997",
+    "991",
+    "Porsche"
+   ],
+   "title": "Sälja Porsche 911 996, 997 eller 991? Värdering | Grandurismo",
+   "description": "Vi köper Porsche 911 av generationerna 996, 997 och 991 med låga mil och god historik. Få en kostnadsfri värdering av din 911.",
+   "lead": "Vi köper välskötta Porsche 911 av generationerna 996, 997 och 991 med låga mil och god historik, och ger dig en kostnadsfri värdering.",
+   "fakta": "996 tillverkades 1997–2005, 997 2004–2012 och 991 2011–2019. Manuella bilar, GTS-, Turbo- och GT-modeller är särskilt eftertraktade.",
+   "varde": "Servicehistorik, miltal och motorns skick avgör värdet. På 996 och tidiga 997 tittar vi särskilt på IMS-lager och cylinderslitage, och på alla generationer på dokumentation, skador och originalitet.",
+   "lista": [
+    "996, 997 och 991",
+    "Carrera, GTS, Turbo och GT",
+    "Manuell låda",
+    "Låga mil och komplett historik"
+   ],
+   "aktiv": false
+  }
+ ]
+}
